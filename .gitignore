@@ -1,0 +1,20 @@
+# Python environments and generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# Local secrets, settings, and saves
+.env
+.env.*
+!.env.example
+saves/
+
+# OS files and release archives
+.DS_Store
+Thumbs.db
+*.zip
