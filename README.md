@@ -9,6 +9,13 @@ ending when the Rewinder's revised coordinates have been calibrated.
 
 ![The ruins corridor](preview-ruins-corridor.png)
 
+## Prologue shot samples
+
+The first two cinematic pixel-art compositions and a standalone typewriter-caption
+preview are available in [the storyboard samples](reference/storyboard/README.md).
+Run `bash "./Launch Story Samples.command"` to watch them. The samples are separate
+from the playable adventure's normal startup.
+
 ## Install
 
 Use Python 3.10 or newer:
