@@ -1,0 +1,22 @@
+{
+  "characters_per_second": 30,
+  "text_delay_seconds": 0.6,
+  "shots": [
+    {
+      "id": "shot-01-city",
+      "title": "A city losing its light",
+      "image": "shot-01-city.png",
+      "caption": "Forty years ago, the world was running out of power.",
+      "lens_reference": "18-24mm equivalent; extreme wide establishing view across the river",
+      "duration_seconds": 8.0
+    },
+    {
+      "id": "shot-02-home",
+      "title": "Homes left behind",
+      "image": "shot-02-home.png",
+      "caption": "Pumps stopped. Hospitals closed. Families left homes they might never see again.",
+      "lens_reference": "50mm equivalent; intimate doorway-framed domestic view",
+      "duration_seconds": 9.0
+    }
+  ]
+}
