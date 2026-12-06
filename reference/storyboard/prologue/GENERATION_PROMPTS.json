@@ -1,0 +1,40 @@
+{
+  "tool": "built-in image generation",
+  "reference_policy": "Approved pixel-art style, with consistent laboratory, David, engineer, and personal photograph references.",
+  "jobs": [
+    {
+      "number": 3,
+      "name": "shot-03-rewinder",
+      "refs": [
+        "assets/lobby.png",
+        "assets/cutscenes/samples/shot-01-city.png"
+      ],
+      "prompt": "Use case: illustration-story. Final clean cinematic pixel-art cutscene plate for The Way Home, landscape 2.35:1. Match the supplied art reference's deliberate crisp square pixel clusters and atmospheric navy/teal with restrained amber light. Cinematic composition and perspective, NOT an overhead or isometric game room. No smooth painting, photorealism, 3D render, captions, subtitles, UI, borders, watermarks, or baked-in title. Every pixel is scene artwork; Python will render captions separately. Scene: forty years ago, the Rewinder laboratory in its intact working state. A low-angle 24mm-equivalent wide shot. An enormous physical circular industrial matter-retrieval machine fills the right two thirds, with concentric steel segments, heavy power conduits, a small test-material receiver and scientific control equipment; no magical portal. A recovered metal fuel/sample cylinder rests in a small glass receiver in the foreground left. Two ordinary research workers in white coats are tiny at a console. Controlled amber work lights, clean but worn teal metal and reinforced glass relate to the approved future ruins. Strong foreground cables frame the lower corners, deep layered composition, scientific optimism under pressure. The machine was built to retrieve matter/fuel from the past as an energy project, not originally a personal time-travel quest. No human stands inside the chamber yet. No puzzle codes or readable labels."
+    },
+    {
+      "number": 4,
+      "name": "shot-04-david",
+      "refs": [
+        "assets/lobby.png"
+      ],
+      "prompt": "Use case: illustration-story. Final clean cinematic pixel-art cutscene plate for The Way Home, landscape 2.35:1. Match the supplied art reference's deliberate crisp square pixel clusters and atmospheric navy/teal with restrained amber light. Cinematic composition and perspective, NOT an overhead or isometric game room. No smooth painting, photorealism, 3D render, captions, subtitles, UI, borders, watermarks, or baked-in title. Every pixel is scene artwork; Python will render captions separately. Scene: archival television interview before the accident. An intimate 85mm-equivalent cinematic portrait of DAVID, a male researcher aged about forty, short dark brown hair, modest short dark beard, warm tired eyes, white lab coat over a muted teal shirt. He must be visually distinct from the elderly grey-haired player character. Three-quarter head-and-shoulders portrait, face at the left third looking toward an unseen interviewer to the right, plenty of negative space to the right. Warm practical side light, cool dim laboratory equipment behind him rendered as simplified pixel clusters, not photographic blur. Humane hopeful expression, slight restrained smile. A small microphone just clips the lower frame. Very subtle archive scanline texture but no TV bezel, captions, nameplate, or broadcast graphics. Keep the face design clear enough to serve as David's visual identity reference for later shots."
+    },
+    {
+      "number": 8,
+      "name": "shot-08-loss",
+      "refs": [
+        "assets/lobby.png"
+      ],
+      "prompt": "Use case: illustration-story. Final clean cinematic pixel-art cutscene plate for The Way Home, landscape 2.35:1. Match the supplied art reference's deliberate crisp square pixel clusters and atmospheric navy/teal with restrained amber light. Cinematic composition and perspective, NOT an overhead or isometric game room. No smooth painting, photorealism, 3D render, captions, subtitles, UI, borders, watermarks, or baked-in title. Every pixel is scene artwork; Python will render captions separately. Scene: immediately after the laboratory accident, an intimate 100mm-equivalent close-up of a YOUNG adult engineer's soot-covered right hand holding a small personal photograph. The hand enters from lower right, with a scorched brown work-coat cuff, young skin, no wrinkles and no gloves. The photograph occupies the center-left, showing Dr. Lin as an ordinary young adult woman with a short dark bob and a white research coat, smiling gently in an intact laboratory. This is a PERSONAL photograph, not a staff badge: no ID plastic, lanyard, lettering or numbers. The surrounding burned laboratory appears only as dark, low-detail pixel shapes with a few dying amber embers, no bodies, wounds or visible injured people. The photograph and hand are sharply detailed pixel art. Quiet grief and absence, large calm dark area to the right. No sentimental decorative heart symbols. This precise photograph-and-hand framing will be matched by an older hand forty years later."
+    },
+    {
+      "number": 11,
+      "name": "shot-11-return",
+      "refs": [
+        "assets/lobby.png",
+        "assets/engineer-walk-clean.png"
+      ],
+      "prompt": "Use case: illustration-story. Final clean cinematic pixel-art cutscene plate for The Way Home, landscape 2.35:1. Match the supplied art reference's deliberate crisp square pixel clusters and atmospheric navy/teal with restrained amber light. Cinematic composition and perspective, NOT an overhead or isometric game room. No smooth painting, photorealism, 3D render, captions, subtitles, UI, borders, watermarks, or baked-in title. Every pixel is scene artwork; Python will render captions separately. Scene: forty years after the accident, exterior of the sealed Rewinder research base at night. Extreme wide 24mm-equivalent cinematic establishing view. A monumental weathered industrial concrete-and-steel facade fills most of the frame: a sealed entrance, rusted ventilation structures, long unlit observation windows, a weak amber emergency lamp, climbing plants and damp paving. The player engineer from the character reference is seventy now, small in the lower right third, walking toward the entrance in a worn brown long coat and cross-body satchel, silver hair and spectacles, carrying a faint teal handheld scanner. Preserve his identity and clothes. Low drifting mist, restrained quiet atmosphere, strong leading lines toward the dark doorway, big architectural scale against one vulnerable person. Architecture should feel like the exterior of the approved ruined laboratory, not a medieval castle, fantasy temple or glamorous cyberpunk skyscraper. No large signs or readable text."
+    }
+  ]
+}
