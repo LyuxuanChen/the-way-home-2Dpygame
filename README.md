@@ -9,7 +9,29 @@ ending when the Rewinder's revised coordinates have been calibrated.
 
 ![The ruins corridor](preview-ruins-corridor.png)
 
-## Prologue shot samples
+## Full prologue preview
+
+Watch all 12 connected cinematic shots with typewriter captions, brief camera
+motion, David's disappearance, and the final title:
+
+```bash
+bash "./Launch Prologue.command"
+# Start at a particular shot:
+bash "./Launch Prologue.command" --shot 6
+```
+
+Use **Left/Right** to browse, **P** to pause, **Enter/Space** to reveal the caption
+and advance, and **R** to restart. Every shot has a visible review number.
+See the [numbered screenshot gallery](reference/storyboard/prologue/README.md)
+and use those numbers when requesting changes.
+
+![All 12 prologue shots](reference/storyboard/prologue/overview.png)
+
+This review player is separate from the playable adventure's startup. Captions,
+timing, and camera moves are editable in `assets/cutscenes/prologue/shots.json`.
+Source artwork and exact generation prompts are tracked alongside the preview.
+
+### Original two-shot samples
 
 The first two cinematic pixel-art compositions and a standalone typewriter-caption
 preview are available in [the storyboard samples](reference/storyboard/README.md).
@@ -138,6 +160,9 @@ network is required after pygame-ce has been installed.
 - `game/rooms.py`: room artwork names, floor geometry, obstacles, entrances, and target areas.
 - `game/world.py`: player movement, collision, character animation, and room rendering.
 - `game/ui.py`: breaker, journal, inventory, keypad, and reading panels.
+- `game/intro_samples.py`: cinematic player, typewriter captions, review labels, and screenshot export.
+- `assets/cutscenes/prologue/shots.json`: all 12 captions, timings, camera moves, and animation states.
+- `reference/storyboard/prologue/`: numbered screenshots, overview, and exact artwork prompts.
 - `assets/lobby.png`, `assets/engineer-walk-clean.png`: preserved approved artwork.
 - `assets/ruins-corridor.png`, `assets/ruins-control-room.png`: new matching room backgrounds.
 - `assets/ruins-corridor-collected.png`: generated after-pickup artwork, used only as a small local patch.
@@ -159,13 +184,18 @@ From this folder, with the environment activated:
 python -m unittest discover -s tests -v
 python main.py --headless --frames 4
 python main.py --chapter ruins --headless --frames 4
+bash "./Launch Prologue.command" --headless --frames 4
+# Recreate the numbered screenshots and gallery:
+bash "./Launch Prologue.command" --headless --export-previews
 ```
 
-The 20 scripted tests include the entire walk from the original spawn through
+The scripted tests include the entire walk from the original spawn through
 both levels to calibration success, all room interaction targets being reachable,
 locked-door and diary prerequisites, both badge choices, backtracking, repeat/cancel
 scans, journal pagination, inventory navigation, keypad mouse input, wrong answers,
-and fallback thresholds. Earlier lobby regression tests are retained.
+and fallback thresholds. Earlier lobby regression tests are retained. The prologue
+checks cover the complete 12-shot timeline, caption timing and emotional pause,
+the disappearance state change, review labels, and keyboard navigation.
 
 The screenshots were also captured along an input-driven playthrough. These
 headless checks do not replace native manual playtesting.

@@ -101,12 +101,13 @@ Keep the terminal version available as a reference while developing the graphica
 - [ ] Dialogue interfaces and disk save/load.
 - [x] Ruins corridor and control room with collision, backtracking, and fade transitions.
 - [x] Badge recovery, legacy clearance, diary recovery, and the original calibration puzzle.
-- [ ] Story sequences, NPCs, FADE gameplay, and endings.
+- [x] Twelve-shot prologue review player with captions, motion, and numbered screenshots.
+- [ ] Prologue integration, crossing sequence, NPCs, FADE gameplay, and endings.
 - [ ] Save/load, sound, settings, and complete-game packaging.
 
 The room is currently a finished background image with a separate character and effects. It is **not yet a tile-based level or a collection of independently editable furniture objects**. Full-room backgrounds are a reasonable approach for a small narrative game. Separate foreground layers and interactive object overlays can be added where necessary.
 
-The build has 20 automated checks, including a complete collision-safe walking route from the initial lobby spawn through the ruins chapter to Rewinder calibration. Source artwork is preserved. Full native manual playtesting and complete-game route testing remain future work.
+Automated checks include a complete collision-safe walking route from the initial lobby spawn through the ruins chapter to Rewinder calibration, plus the prologue timeline and review controls. Source artwork is preserved. Full native manual playtesting and complete-game route testing remain future work.
 
 ## 6. Development parts and their order
 
@@ -225,6 +226,14 @@ Tasks:
 ### Part 7 — Add the prologue and crossing sequences
 
 **Goal:** convey the background through images, motion, sound, and text.
+
+**Review pass implemented:** all 12 prologue shots are connected in a standalone
+Python player. It includes editable typewriter captions, camera moves, a two-state
+David disappearance, a photograph match dissolve, an accident tremor, and the
+final title. Run `bash "./Launch Prologue.command"`; review the numbered images in
+`reference/storyboard/prologue/README.md`. The approved first two plates are
+preserved. Audio, detailed ambient/character animation, normal-startup integration,
+and the crossing sequence remain future work after this visual review.
 
 Tasks:
 
@@ -409,6 +418,7 @@ The current endpoint is **Coordinates locked / The Rewinder is ready**. Crossing
 
 - `Launch Lobby.command`: start from the beginning and play both levels continuously.
 - `Launch Ruins.command`: start Chapter 2 with the lobby solved, without giving the player the badge, diary, or calibration solution.
+- `Launch Prologue.command`: watch or browse all 12 numbered cinematic prologue shots; separate from game progress.
 - Equivalent direct Python command: `python main.py --chapter ruins`.
 
 Controls remain WASD/arrows to move, E to interact, F to scan, J for journal, and I for inventory. The original source files and approved artwork are preserved.
@@ -422,4 +432,4 @@ Controls remain WASD/arrows to move, E to interact, F to scan, J for journal, an
 - `preview-ruins-corridor.png`, `preview-ruins-control-room.png`, `preview-diary.png`, `preview-inventory.png`, and `preview-calibration.png`: screenshots from an actual input-driven playthrough.
 - `tests/test_ruins.py`: chapter progression, reachability, gates, input, and backtracking regression checks.
 
-Progress remains session-only. **Part 6 (save/load and checkpoints)** is the next supporting milestone. Then build **Part 7 (prologue and crossing sequences)** and the living laboratory in Part 8, keeping all current puzzle and style references intact.
+Progress remains session-only. **Part 6 (save/load and checkpoints)** remains a supporting milestone. The standalone **Part 7 prologue review pass** is now available; refine it from shot-number feedback before integrating it into game startup. Crossing and the living laboratory in Part 8 remain future work, keeping all current puzzle and style references intact.

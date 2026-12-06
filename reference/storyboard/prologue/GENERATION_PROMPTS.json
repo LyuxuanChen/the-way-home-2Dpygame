@@ -1,6 +1,6 @@
 {
   "tool": "built-in image generation",
-  "reference_policy": "Approved pixel-art style, with consistent laboratory, David, engineer, and personal photograph references.",
+  "reference_policy": "Approved pixel-art style, with consistent laboratory, David, engineer, and personal photograph references. Original shots 1 and 2 and their prompts remain preserved in the parent storyboard folder.",
   "jobs": [
     {
       "number": 3,
@@ -35,6 +35,67 @@
         "assets/engineer-walk-clean.png"
       ],
       "prompt": "Use case: illustration-story. Final clean cinematic pixel-art cutscene plate for The Way Home, landscape 2.35:1. Match the supplied art reference's deliberate crisp square pixel clusters and atmospheric navy/teal with restrained amber light. Cinematic composition and perspective, NOT an overhead or isometric game room. No smooth painting, photorealism, 3D render, captions, subtitles, UI, borders, watermarks, or baked-in title. Every pixel is scene artwork; Python will render captions separately. Scene: forty years after the accident, exterior of the sealed Rewinder research base at night. Extreme wide 24mm-equivalent cinematic establishing view. A monumental weathered industrial concrete-and-steel facade fills most of the frame: a sealed entrance, rusted ventilation structures, long unlit observation windows, a weak amber emergency lamp, climbing plants and damp paving. The player engineer from the character reference is seventy now, small in the lower right third, walking toward the entrance in a worn brown long coat and cross-body satchel, silver hair and spectacles, carrying a faint teal handheld scanner. Preserve his identity and clothes. Low drifting mist, restrained quiet atmosphere, strong leading lines toward the dark doorway, big architectural scale against one vulnerable person. Architecture should feel like the exterior of the approved ruined laboratory, not a medieval castle, fantasy temple or glamorous cyberpunk skyscraper. No large signs or readable text."
+    },
+    {
+      "number": 9,
+      "name": "shot-09-years",
+      "refs": [
+        "assets/cutscenes/prologue/shot-08-loss.png"
+      ],
+      "prompt": "Use case: illustration-story. Cinematic pixel-art story plate for The Way Home, 2.35:1 landscape. Crisp intentional square pixel clusters, atmospheric desaturated navy/teal and restrained amber. No photographic blur, smooth painting, 3D render, captions, lettering, titles, interface, border or watermark. Python renders the captions later. This is a MATCH CUT forty years after the reference image. Preserve the EXACT position, angle, size, face, clothes and contents of Dr. Lin's personal photograph and the EXACT camera/framing/hand pose. Change only the hand to that of a seventy-year-old male engineer: convincing elderly wrinkles, age spots and thin skin, with a well-worn brown coat cuff. The same photograph is now more worn at its edges. Replace the burning accident background with quiet cold blue present-day darkness, a faint desk edge and no fire or embers. Keep the photograph itself unchanged and Dr. Lin the same age within it: she has NOT aged in the photograph. The main story is told by the younger hand becoming an aged hand, not by changing the photograph. Maintain the 100mm close composition and large dark negative space to the right."
+    },
+    {
+      "number": 10,
+      "name": "shot-10-theory",
+      "refs": [
+        "assets/lobby.png",
+        "assets/engineer-walk-clean.png",
+        "assets/cutscenes/prologue/shot-08-loss.png"
+      ],
+      "prompt": "Use case: illustration-story. Cinematic pixel-art story plate for The Way Home, 2.35:1 landscape. Crisp intentional square pixel clusters, atmospheric desaturated navy/teal and restrained amber. No photographic blur, smooth painting, 3D render, captions, lettering, titles, interface, border or watermark. Python renders the captions later. Scene: present day, seventy-year-old engineer privately studying his own theory about branching possible pasts. 50mm-equivalent intimate over-the-shoulder camera: elderly silver-haired man with spectacles and worn brown coat from the character reference sits at a modest desk at night. His shoulder and head occupy the right third, one old hand traces branching lines in HIS OWN research notebook in the center-left. The notebook is not David's diary and must have no readable words, equations or puzzle codes, only a simple branching-line diagram. Dr. Lin's same small personal photograph from the photo reference lies beside it; preserve her short dark hair, white coat and face. Cool window reflections and a single restrained amber desk light, ordinary lived-in setting, quiet tentative hope, no proven holographic alternate universe or fantasy portal. Strong foreground shoulder occlusion, deep but intimate composition and crisp pixel detail."
+    },
+    {
+      "number": 12,
+      "name": "shot-12-threshold",
+      "refs": [
+        "assets/cutscenes/prologue/shot-11-return.png",
+        "assets/engineer-walk-clean.png"
+      ],
+      "prompt": "Use case: illustration-story. Cinematic pixel-art story plate for The Way Home, 2.35:1 landscape. Crisp intentional square pixel clusters, atmospheric desaturated navy/teal and restrained amber. No photographic blur, smooth painting, 3D render, captions, lettering, titles, interface, border or watermark. Python renders the captions later. Scene: move CLOSE to the same sealed industrial entrance in the exterior reference. 35mm-equivalent medium over-the-shoulder composition behind the elderly engineer, seventy, matching the reference's silver hair, spectacles, weathered brown coat, cross-body satchel and teal handheld scanner. His shoulder and one hand gripping the scanner fill the right foreground. The closed weathered steel double doors dominate center-left with the same small amber caged lamp above, wet concrete, rust and traces of plants. The door is still closed: he has NOT restored the base's power yet. A very faint cyan screen glows against his hand. The visual mood is resolve and vulnerability, not action hero swagger. Leave open darker architectural space near center for a title that will be added in code; do not render any title or words yourself. Same base, same night, same lighting, much closer cinematic camera. No giant magical portal or glowing entryway."
+    },
+    {
+      "number": 5,
+      "name": "shot-05-trial",
+      "refs": [
+        "assets/cutscenes/prologue/shot-03-rewinder.png",
+        "assets/cutscenes/prologue/shot-04-david.png"
+      ],
+      "prompt": "Use case: illustration-story. Clean cinematic pixel-art cutscene plate for The Way Home, 2.35:1 widescreen, same crisp pixel clusters, navy/teal and amber as references. Image 1 is the exact laboratory/machine environment reference; image 2 establishes DAVID'S face and clothing. Scene: the first human trial forty years ago. Compose a 35mm-equivalent symmetrical medium-wide view of the Rewinder chamber, with its circular metal apparatus and stage centered slightly right, observation consoles on the left. DAVID, the man from image 2 with short brown hair and short beard, age about forty, white research coat and teal shirt, stands alone and clearly visible inside the ring on the small human-trial platform. He is small relative to the huge machine but recognizable. A young male engineer in brown work clothes and Dr. Lin, a young dark-bobbed woman in a white research coat, watch from a console at the far left, much smaller than David. Clean functional laboratory, no fire, smoke, rubble or vines growing indoors: this is before the disaster. The chamber is brightly but practically illuminated with cold teal indicators and amber structural lights, not a magical portal. Strong balanced geometry and a tense still moment before activation. This exact framing will be reused for the paradox animation, so give David a clear silhouette and empty floor space beside him where a younger version could appear. No younger duplicate yet. No text, captions, title, interface, borders, watermark or photorealism. No smooth painting or 3D render."
+    },
+    {
+      "number": 6,
+      "name": "shot-06-paradox",
+      "refs": [
+        "assets/cutscenes/prologue/shot-05-trial.png",
+        "assets/cutscenes/prologue/shot-04-david.png"
+      ],
+      "prompt": "Use case: precise-object-edit. Create the next cinematic pixel-art animation keyframe from image 1, landscape 2.35:1. Preserve EXACTLY its camera, composition, circular machine, consoles, lighting, room geometry, scale, and two observers on the far left. Keep the PRESENT DAVID in his white lab coat in the chamber exactly where he stands in image 1. Make one story change: a YOUNGER DAVID, approximately twenty, with the same family facial structure and dark hair but clean-shaven, wearing a simple muted teal shirt and dark trousers, has materialized on the platform immediately to the RIGHT of the present David. There are now exactly TWO Davids in the chamber; the younger one is NOT an extra observer at the controls. Image 2 is present David's facial identity reference. Make both figures clearly distinct and visible on the small platform. Tiny restrained cyan square fragments around the younger man's silhouette suggest temporal extraction. Present David has not vanished yet. Do not add any other people, text, borders, UI, captions or magical full-screen portal. Same crisp atmospheric pixel-art style, no smooth painting. This must cut directly from image 1 without camera movement."
+    },
+    {
+      "number": 7,
+      "name": "shot-07-accident",
+      "refs": [
+        "assets/cutscenes/prologue/shot-05-trial.png"
+      ],
+      "prompt": "Use case: illustration-story. Cinematic pixel-art cutscene for The Way Home, landscape 2.35:1, no captions, text, UI, border or watermark. Show the catastrophic accident in the SAME industrial Rewinder laboratory as the reference, recognizable concentric metal ring, conduits, yellow rails and control desk, but from a NEW high-angle, very wide 18mm-equivalent camera looking down across the chamber. Off-center ring composition and diagonally tilted architectural lines make the previously orderly lab feel fractured. A violent industrial malfunction has torn steel panels and cracked glass; bright restrained cyan electrical arcs split around the machine while amber fire begins in three small areas near cables and equipment. A few horizontal areas of the architecture appear spatially displaced like reality tearing, drawn with crisp pixel offsets. No fantasy creatures or unrelated machinery, no huge magical portal. Any people are tiny silhouettes near the far control desk, no bodies, wounds or graphic injury. Preserve the detailed pixel-art navy/teal palette with emergency orange and amber accents, deliberate hard pixel clusters rather than photographic blur or painterly smoke. The picture is one dramatic readable frozen keyframe, to be animated later with a brief camera tremor."
+    },
+    {
+      "number": "6b",
+      "name": "shot-06-aftermath",
+      "refs": [
+        "assets/cutscenes/prologue/shot-06-paradox.png"
+      ],
+      "prompt": "Use case: precise-object-edit. Asset type: second state of a locked-camera pixel-art prologue shot for The Way Home. Input image 1 is the EDIT TARGET. Make exactly one narrative change: REMOVE the older bearded David in the white laboratory coat from the LEFT side of the small chamber platform in the center of the ring. Restore the chamber wall and empty floor where he stood. KEEP the younger clean-shaven David wearing a teal short-sleeve shirt standing on the RIGHT side of that platform, exactly in place. Keep the brown-coated engineer and seated Dr. Lin at the controls on the far left unchanged. Preserve the entire laboratory composition, camera, scale, architecture, ring machine, windows, cables, lighting, palette, pixel texture, dimensions and every other detail unchanged. The older David has vanished, leaving the younger David alone in the chamber. No extra people, no new effects, no text, no captions. Output the same cinematic 2.35:1 wide framing."
     }
   ]
 }

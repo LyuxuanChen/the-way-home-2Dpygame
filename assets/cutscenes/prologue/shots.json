@@ -1,0 +1,155 @@
+{
+  "characters_per_second": 30,
+  "text_delay_seconds": 0.6,
+  "shots": [
+    {
+      "id": "shot-01-city",
+      "number": 1,
+      "title": "A city losing its light",
+      "image": "../samples/shot-01-city.png",
+      "caption": "Forty years ago, the world was running out of power.",
+      "lens_reference": "18-24mm equivalent; extreme wide across the river",
+      "duration_seconds": 8.0,
+      "motion": "push",
+      "capture_seconds": 4.5
+    },
+    {
+      "id": "shot-02-home",
+      "number": 2,
+      "title": "Homes left behind",
+      "image": "../samples/shot-02-home.png",
+      "caption": "Pumps stopped. Hospitals closed. Families left homes they might never see again.",
+      "lens_reference": "50mm equivalent; intimate doorway-framed domestic view",
+      "duration_seconds": 9.0,
+      "motion": "push",
+      "capture_seconds": 4.5
+    },
+    {
+      "id": "shot-03-rewinder",
+      "number": 3,
+      "title": "The proposed answer",
+      "image": "shot-03-rewinder.png",
+      "caption": "We built the Rewinder to retrieve matter from the past. Fuel, we hoped, could keep the cities alive.",
+      "lens_reference": "24mm equivalent; low, wide laboratory shot",
+      "duration_seconds": 10.0,
+      "motion": "pan_right",
+      "capture_seconds": 4.5
+    },
+    {
+      "id": "shot-04-david",
+      "number": 4,
+      "title": "David's promise",
+      "image": "shot-04-david.png",
+      "caption": "DAVID: \"I'm building a way home.\"",
+      "lens_reference": "85mm equivalent; archival interview close-up",
+      "duration_seconds": 7.0,
+      "motion": "hold",
+      "capture_seconds": 4.5
+    },
+    {
+      "id": "shot-05-trial",
+      "number": 5,
+      "title": "The human trial",
+      "image": "shot-05-trial.png",
+      "caption": "The first tests worked. Then David volunteered for the first human trial.",
+      "lens_reference": "35mm equivalent; symmetrical machine and observation area",
+      "duration_seconds": 8.0,
+      "motion": "push",
+      "capture_seconds": 4.5
+    },
+    {
+      "id": "shot-06-paradox",
+      "number": 6,
+      "title": "The wrong David",
+      "image": "shot-06-paradox.png",
+      "caption": "It pulled a younger David out of his own history. The David we knew vanished.",
+      "lens_reference": "Locked medium-wide; two states of the same composition",
+      "duration_seconds": 9.0,
+      "motion": "hold",
+      "capture_seconds": 4.5,
+      "frames": [
+        {
+          "image": "shot-06-aftermath.png",
+          "at_seconds": 4.2
+        }
+      ]
+    },
+    {
+      "id": "shot-07-accident",
+      "number": 7,
+      "title": "The catastrophe",
+      "image": "shot-07-accident.png",
+      "caption": "Reality tore around the machine. The laboratory burned.",
+      "lens_reference": "18mm equivalent; high, fractured laboratory composition",
+      "duration_seconds": 6.0,
+      "motion": "tremor",
+      "capture_seconds": 4.5
+    },
+    {
+      "id": "shot-08-loss",
+      "number": 8,
+      "title": "The personal loss",
+      "image": "shot-08-loss.png",
+      "caption": "I survived.\nMy wife, Dr. Lin, did not.",
+      "lens_reference": "100mm equivalent; personal photograph in a young soot-covered hand",
+      "duration_seconds": 9.0,
+      "motion": "hold",
+      "capture_seconds": 4.5,
+      "typing_pauses": [
+        {
+          "at_character": 11,
+          "seconds": 1.4
+        }
+      ]
+    },
+    {
+      "id": "shot-09-years",
+      "number": 9,
+      "title": "Forty years",
+      "image": "shot-09-years.png",
+      "caption": "Forty years passed. I am seventy now.",
+      "lens_reference": "Match cut to the same photograph held by an aged hand",
+      "duration_seconds": 7.0,
+      "motion": "pull",
+      "capture_seconds": 4.5,
+      "transition": "dissolve"
+    },
+    {
+      "id": "shot-10-theory",
+      "number": 10,
+      "title": "Another possibility",
+      "image": "shot-10-theory.png",
+      "caption": "Now I have a theory: there may be more than one possible past. One might still hold her.",
+      "lens_reference": "50mm equivalent; over the shoulder, research notes and photograph",
+      "duration_seconds": 10.0,
+      "motion": "pan_left",
+      "capture_seconds": 4.5
+    },
+    {
+      "id": "shot-11-return",
+      "number": 11,
+      "title": "Returning to the base",
+      "image": "shot-11-return.png",
+      "caption": "A restored Rewinder could take me back to the morning of the test.",
+      "lens_reference": "24mm equivalent; extreme wide architecture and small elderly engineer",
+      "duration_seconds": 8.0,
+      "motion": "push",
+      "capture_seconds": 4.5
+    },
+    {
+      "id": "shot-12-threshold",
+      "number": 12,
+      "title": "The reason to begin",
+      "image": "shot-12-threshold.png",
+      "caption": "Stop the experiment. Bring her home.",
+      "lens_reference": "35mm equivalent; over the shoulder at the sealed entrance",
+      "duration_seconds": 8.0,
+      "motion": "push",
+      "capture_seconds": 6.5,
+      "title_overlay": {
+        "text": "THE WAY HOME",
+        "start_seconds": 5.5
+      }
+    }
+  ]
+}
