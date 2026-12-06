@@ -1,0 +1,67 @@
+{
+  "tool": "built-in image generation",
+  "purpose": "Complete living-base chapter: three renewed versions of ruined rooms, coolant room, experiment hall, canteen, four-character transparent atlas, and home epilogue.",
+  "jobs": [
+    {
+      "name": "past-lobby",
+      "refs": [
+        "assets/lobby.png"
+      ],
+      "prompt": "Use case: precise-object-edit. Asset type: complete 16:9 playable room background for The Way Home, atmospheric high-detail pixel art with crisp square clusters. Image 1 is the EDIT TARGET: the SAME ROOM forty years earlier, intact and working. Preserve the exact camera, perspective, architecture, walls, door/window positions, furniture placement, floor height and overall composition. Renew every broken surface: intact glass, repaired clean teal-painted steel, complete tiled floor, connected tidy cables, working amber/cyan equipment, warm occupied research-base lighting. Remove ALL vines, roots, weeds, rust, cracks, glass shards, rubble, fallen panels and discarded papers. Keep rich pixel texture, navy/teal and amber palette, brighter humane light while still cinematic. No people, player characters, HUD, interface, captions, logos or watermarks. Leave walking floor clear; do not add furniture. The chairs at lower left are newly upholstered red-brown and tidy, reception desk lower right maintained, main central doorway has clear unbroken glass, same large Rewinder machine visible behind the upper window. Replace the broken panel on the right with a properly mounted closed wall panel. No badge on the floor. Preserve 16:9 framing."
+    },
+    {
+      "name": "past-corridor",
+      "refs": [
+        "assets/ruins-corridor.png"
+      ],
+      "prompt": "Use case: precise-object-edit. Asset type: complete 16:9 playable room background for The Way Home, atmospheric high-detail pixel art with crisp square clusters. Image 1 is the EDIT TARGET: the SAME ROOM forty years earlier, intact and working. Preserve the exact camera, perspective, architecture, walls, door/window positions, furniture placement, floor height and overall composition. Renew every broken surface: intact glass, repaired clean teal-painted steel, complete tiled floor, connected tidy cables, working amber/cyan equipment, warm occupied research-base lighting. Remove ALL vines, roots, weeds, rust, cracks, glass shards, rubble, fallen panels and discarded papers. Keep rich pixel texture, navy/teal and amber palette, brighter humane light while still cinematic. No people, player characters, HUD, interface, captions, logos or watermarks. Leave walking floor clear; do not add furniture. The left fallen panel and its rubble are completely GONE, leaving clean unobstructed floor. Left LOBBY doorway, central CONTROL ROOM double door, right CORE console remain in exactly the same positions. Preserve all these readable signs as present. The large machine behind the upstairs glass works. Day of the test, before disaster. Preserve 16:9 framing."
+    },
+    {
+      "name": "past-preparation",
+      "refs": [
+        "assets/ruins-control-room.png"
+      ],
+      "prompt": "Use case: precise-object-edit. Asset type: complete 16:9 playable room background for The Way Home, atmospheric high-detail pixel art with crisp square clusters. Image 1 is the EDIT TARGET: the SAME ROOM forty years earlier, intact and working. Preserve the exact camera, perspective, architecture, walls, door/window positions, furniture placement, floor height and overall composition. Renew every broken surface: intact glass, repaired clean teal-painted steel, complete tiled floor, connected tidy cables, working amber/cyan equipment, warm occupied research-base lighting. Remove ALL vines, roots, weeds, rust, cracks, glass shards, rubble, fallen panels and discarded papers. Keep rich pixel texture, navy/teal and amber palette, brighter humane light while still cinematic. No people, player characters, HUD, interface, captions, logos or watermarks. Leave walking floor clear; do not add furniture. This is now David's preparation room. Keep desk bottom left and its chair positioned exactly as in the target, but tidy new equipment and an ordinary closed notebook. The ring behind the right observation window is intact and softly active. Keep central CORRIDOR door position. Healthy carefully maintained room, absolutely no vegetation. Preserve 16:9 framing."
+    },
+    {
+      "name": "past-coolant",
+      "refs": [
+        "assets/lobby.png"
+      ],
+      "prompt": "Use case: illustration-story. Asset type: 16:9 full playable room background, The Way Home cinematic detailed pixel art. Image 1 is STYLE REFERENCE ONLY. New intact coolant machinery room in the same research base forty years before the ruins. Same fixed front-facing slightly elevated 2D third-person camera and 1280x720 layout language. Deep teal painted steel, amber lamps and cyan scientific illumination, crisp square pixel clusters, no smooth painting. Back wall floor seam at 55 percent of image height, clear tiled walking floor covering lower45percent. On far LEFT of back wall a simple return door. Behind center-left a bank of tall coolant tanks and orderly copper pipes; three brass handwheel valves on the back wall center-right at x65%,77%,89%, each spaced apart and reachable from clear floor. A small technician monitoring console by x45%. Clean operating equipment, no disaster damage, plants, moss, rubble or cracks. A few thick insulated pipes enter at far corners, no floor obstacles in middle. No people, characters, UI, captions, text, watermarks. Generate entire frame edge to edge."
+    },
+    {
+      "name": "past-hall",
+      "refs": [
+        "assets/lobby.png",
+        "assets/cutscenes/prologue/shot-05-trial.png"
+      ],
+      "prompt": "Use case: illustration-story. Asset type: complete 16:9 playable background for The Way Home. Match image 1 STYLE reference: high-detail atmospheric pixel art, crisp square clusters, teal steel and restrained amber lamps. Fixed front-facing slightly elevated 2D third-person camera, NOT top-down, isometric, 3D render or smooth painting. Floor/back wall seam at 55 percent image height; clear walking floor in lower45percent. This is the operating laboratory forty years before disaster: clean intact tiles, windows, equipment, no plants, cracks, rubble or rust. No people, HUD, UI, captions, logos or watermarks. Image2 is machine DESIGN reference. Experiment hall: a huge physical segmented Rewinder ring stands behind a reinforced glass observation wall across the upper half. Center-right at x78% a designer override console, keyboard and brass manual controls, all reachable from the clear floor. Return door on the far LEFT back wall. Thick orderly power conduits, small scientific screens, prepared test chamber still empty. No magical portal. Keep all large equipment above the clear walking floor. No text in artwork; Python will label consoles."
+    },
+    {
+      "name": "past-canteen",
+      "refs": [
+        "assets/lobby.png"
+      ],
+      "prompt": "Use case: illustration-story. Asset type: complete 16:9 playable background for The Way Home. Match image 1 STYLE reference: high-detail atmospheric pixel art, crisp square clusters, teal steel and restrained amber lamps. Fixed front-facing slightly elevated 2D third-person camera, NOT top-down, isometric, 3D render or smooth painting. Floor/back wall seam at 55 percent image height; clear walking floor in lower45percent. This is the operating laboratory forty years before disaster: clean intact tiles, windows, equipment, no plants, cracks, rubble or rust. No people, HUD, UI, captions, logos or watermarks. Small research-base canteen at dawn, quiet human warmth amid the machinery. Return door on far LEFT of back wall. Intact observation windows behind a serving counter and coffee urns. One modest square lunch table around x70%, y57%, with two chairs, a tray and two cups. Leave the clear central floor and lower foreground unobstructed so the player can stand back and watch. Amber hanging lamp above that table, modest 1980s scientific facility furniture, clean utilitarian design. No people baked into background; characters will be added as sprites."
+    },
+    {
+      "name": "past-cast",
+      "refs": [
+        "assets/engineer-walk-clean.png",
+        "assets/cutscenes/prologue/shot-04-david.png",
+        "assets/cutscenes/prologue/shot-08-loss.png"
+      ],
+      "transparent": true,
+      "prompt": "Use case: illustration-story. Asset type: transparent pixel-art NPC atlas for a 2D third-person game. Image1 is SPRITE STYLE AND SCALE reference, image2 David IDENTITY reference, image3 Dr Lin IDENTITY reference (woman in personal photo). Make exactly FOUR full-body standing characters arranged left-to-right in ONE horizontal row, one character centered in each of four EXACT EQUAL-WIDTH columns. Generous transparent padding between columns and around every figure; no overlaps. All characters same adult height, viewed from slightly above front/three-quarter, consistent with player sprite. Column1 DAVID: male40 short brown hair, modest short beard, white lab coat over muted teal shirt, dark trousers. Column2 DR LIN: young adult woman with short dark bob, white research coat over muted teal clothes, gentle expression, dark trousers. Column3 YOUNGER ENGINEER: male30 short dark hair and spectacles, brown engineering jacket, dark trousers, visually the younger version of image1 but NO grey hair or beard, no long elderly coat. Column4 TECHNICIAN: adult in dark teal work overalls, utility belt, amber safety cap, holding small clipboard. Feet all on same baseline, no shadows cast outside figures. Crisp detailed square pixel clusters, navy/teal/amber scientific palette, no painterly smoothing. Genuine fully transparent background alpha, no checkerboard, no text, no panels, no borders. Wide landscape 3:1 atlas. Only four figures total, one per column."
+    },
+    {
+      "name": "ending-home",
+      "refs": [
+        "assets/cutscenes/samples/shot-02-home.png",
+        "assets/cutscenes/prologue/shot-08-loss.png"
+      ],
+      "prompt": "Use case: illustration-story. Asset type: cinematic 16:9 epilogue pixel-art illustration for The Way Home. Image1 is intimate domestic STYLE reference, image2 is Dr Lin identity reference, a woman with a short dark bob. Forty years after a successfully averted accident: a quiet lived-in kitchen, warm amber lamplight, a kettle with a little steam, two cups on a wooden table, rain on a dark teal window. A seventy-year-old woman with a greying short bob recognisable as older Dr Lin, in ordinary warm simple clothes, stands on the RIGHT third turned toward the doorway/viewer with a small welcoming smile. No lab coat now. The center-left offers calm dark negative space for Python-rendered ending text. Cinematic wide shot, gentle hope, tactile crisp square pixel art, navy/teal/amber palette. No subtitles, titles, interface, labels, logos or watermark. No fantasy effects, no photorealism. The room is maintained and inhabited, not abandoned."
+    }
+  ]
+}
