@@ -139,6 +139,7 @@ class Lobby:
         self.warm_glows = [make_glow(110, (255, 143, 53), 0.065 + step * 0.005) for step in range(8)]
         self.cool_glow = make_glow(78, (62, 192, 186), 0.045)
         self.shadow = pygame.Surface((72, 24), pygame.SRCALPHA)
+        self.cast = None
         for inset in range(6):
             pygame.draw.ellipse(self.shadow, (0, 9, 13, 7 + inset * 6), (inset * 3, inset, 72 - inset * 6, 24 - inset * 2))
 
@@ -159,15 +160,41 @@ class Lobby:
         self.time += dt
         self.player.update(direction, dt)
 
-    def draw(self, canvas, show_hint=True):
+    def load_cast(self):
+        if self.cast is not None:
+            return
+        sheet = pygame.image.load(ROOT / "assets" / "past-cast.png").convert_alpha()
+        cell_width = sheet.get_width() // 4
+        self.cast = {}
+        for i, name in enumerate(("david", "lin", "younger", "technician")):
+            cell = sheet.subsurface((i * cell_width, 0, cell_width, sheet.get_height()))
+            bounds = cell.get_bounding_rect(min_alpha=32)
+            if bounds.height < 3:
+                raise ValueError(f"Empty NPC sprite: {name}")
+            sprite = cell.subsurface(bounds)
+            self.cast[name] = pygame.transform.scale(sprite, (round(sprite.get_width() * 136 / sprite.get_height()), 136))
+
+    def draw(self, canvas, show_hint=True, player_alpha=255):
         canvas.blit(self.background, (0, 0))
         flicker = 0.90 + 0.055 * math.sin(self.time * 2.6) + 0.025 * math.sin(self.time * 13)
         glow_index = max(0, min(7, round((flicker - 0.82) / 0.16 * 7)))
         canvas.blit(self.warm_glows[glow_index], ROOMS[self.room_id]["warm_light"], special_flags=pygame.BLEND_RGB_ADD)
         x, y = round(self.player.position.x), round(self.player.position.y)
-        canvas.blit(self.shadow, (x - 36, y - 10))
         sprite = self.sprites[self.player.facing][self.player.frame]
-        canvas.blit(sprite, (x - sprite.get_width() // 2, y - sprite.get_height() + 3))
+        if player_alpha < 255:
+            sprite = sprite.copy()
+            sprite.set_alpha(player_alpha)
+        figures = [(y, x, sprite)]
+        if ROOMS[self.room_id].get("actors"):
+            self.load_cast()
+            for index, (name, actor_x, actor_y) in enumerate(ROOMS[self.room_id]["actors"]):
+                if name == "technician":
+                    actor_x += round(math.sin(self.time * 0.6) * 22)
+                actor_y += round(math.sin(self.time * 1.8 + index) * 0.7)
+                figures.append((actor_y, actor_x, self.cast[name]))
+        for foot_y, foot_x, image in sorted(figures, key=lambda item: item[0]):
+            canvas.blit(self.shadow, (foot_x - 36, foot_y - 10))
+            canvas.blit(image, (foot_x - image.get_width() // 2, foot_y - image.get_height() + 3))
         canvas.blit(self.cool_glow, (x - 78, y - 126), special_flags=pygame.BLEND_RGB_ADD)
         self.particles.fill((0, 0, 0, 0))
         for start_x, start_y, speed, phase in self.dust:

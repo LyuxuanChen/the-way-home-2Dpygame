@@ -108,9 +108,14 @@ class UI:
         self.text(canvas, ROOMS[app.world.room_id]["title"], (43, 60), 18, TEAL)
         self.text(canvas, app.objective, (43, 84), 20, TEXT)
         status = "MAIN GRID ONLINE" if app.state.power else "MAIN GRID OFFLINE"
+        if app.state.past:
+            status = f"FADE {app.state.fade:02d}%  /  ACTION-BASED"
         self.button(canvas, "journal", f"J  JOURNAL   /   {len(app.state.notes):02d}", (1032, 24, 224, 39))
         self.button(canvas, "inventory", f"I  INVENTORY   /   {len(app.state.inventory):02d}", (1032, 106, 224, 35))
         self.text(canvas, status, (1036, 78), 20, TEAL if app.state.power else AMBER)
+        if app.state.past:
+            pygame.draw.rect(canvas, (42, 63, 65), (1034, 98, 220, 4))
+            pygame.draw.rect(canvas, AMBER if app.state.fade < 76 else (229, 107, 91), (1034, 98, round(220 * app.state.fade / 100), 4))
         footer = pygame.Surface((1280, 43), pygame.SRCALPHA)
         footer.fill((3, 15, 21, 221))
         canvas.blit(footer, (0, 677))
@@ -240,6 +245,13 @@ class UI:
                 pygame.draw.ellipse(canvas, (92, 110, 107), (576, 389, 72, 49))
                 self.text(canvas, "DR. LIN", (612, 464), 26, INK, center=True)
                 self.text(canvas, "LEGACY STAFF", (612, 493), 18, INK, center=True)
+            elif item_id == "personal_photo":
+                pygame.draw.rect(canvas, (232, 215, 173), (525, 282, 166, 218))
+                pygame.draw.rect(canvas, (59, 94, 96), (538, 295, 140, 164))
+                app.world.load_cast()
+                portrait = app.world.cast["lin"]
+                canvas.blit(portrait, portrait.get_rect(midbottom=(608, 457)))
+                self.text(canvas, "LIN", (607, 477), 22, INK, center=True)
             else:
                 for inset in (10, 5, 0):
                     pygame.draw.rect(canvas, (161, 139, 97), (529 + inset, 286 + inset, 166, 218))
@@ -303,7 +315,9 @@ class UI:
         self.buttons = {}
         self.frame_mode = app.mode
         self.mouse = mouse
-        if app.mode == "world":
+        if app.past.active:
+            app.past.draw(canvas)
+        elif app.mode == "world":
             self.draw_hud(canvas, app)
         elif app.mode == "scan":
             self.draw_scan(canvas, app)
@@ -344,8 +358,15 @@ class UI:
                 hint += "\n\nThe shift is 2. Do not forget the shadows cross at the end."
             self.draw_message(canvas, app, "CALIBRATION REJECTED", hint, [("retry", "ENTER  TRY AGAIN"), ("journal", "J  READ JOURNAL"), ("close", "LEAVE CONSOLE")])
         elif app.mode == "ready":
-            self.draw_message(canvas, app, "COORDINATES LOCKED", "The hands settle at 04:16. Every past view settles with them, like dust.\n\nThe Rewinder is ready. You have restored the ruins and found the way back to the morning of the test.", [("close", "ENTER  CONTINUE"), ("journal", "J  READ JOURNAL"), ("inventory", "I  INVENTORY")])
+            self.draw_message(canvas, app, "COORDINATES LOCKED", "The hands settle at 04:16. Every past view settles with them, like dust.\n\nThe Rewinder is ready. Enter the crossing to reach the morning of the test. Read its rules before committing.", [("crossing", "ENTER  THE CROSSING"), ("journal", "J  READ JOURNAL"), ("close", "KEEP EXPLORING")])
         elif app.mode == "pause":
-            self.draw_message(canvas, app, "PAUSED", "You can take your time in the ruins. Reading and exploring have no FADE cost.\n\nProgress is kept for this session. Restarting or quitting begins the adventure again. Saving is not available yet.", [("close", "RESUME"), ("restart_prompt", "NEW GAME"), ("quit", "QUIT")])
+            self.draw_message(canvas, app, "PAUSED", "Walking and reading cost no FADE. Only travel and significant actions in the past advance it.\n\nCheckpoints are saved on room arrival and important story choices. F5 saves your current position; F9 restores your last checkpoint.", [("close", "RESUME"), ("restart_prompt", "NEW GAME"), ("quit", "QUIT")])
+            self.button(canvas, "save", "F5  SAVE CHECKPOINT", (190, 480, 425, 48))
+            self.button(canvas, "load", "F9  LOAD CHECKPOINT", (635, 480, 425, 48))
         elif app.mode == "restart":
             self.draw_message(canvas, app, "RESTART THE ADVENTURE?", "This will clear this session's discoveries, inventory, puzzle progress, and restored power, and start the adventure again.", [("restart", "START AGAIN"), ("close", "KEEP EXPLORING")])
+        if app.mode != "world" and app.toast_time > 0:
+            label = self.fonts[20].render(app.toast, True, AMBER)
+            plate = label.get_rect(center=(640, 110 if app.mode == "past_ending" else 692)).inflate(26, 14)
+            pygame.draw.rect(canvas, (9, 30, 36), plate, border_radius=3)
+            canvas.blit(label, label.get_rect(center=plate.center))

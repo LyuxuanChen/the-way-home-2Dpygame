@@ -10,8 +10,8 @@ from .world import SIZE
 class Adventure:
     ARRIVAL_DURATION = 0.9
 
-    def __init__(self, chapter="lobby", play_prologue=True):
-        self.game = Game(chapter)
+    def __init__(self, chapter="lobby", play_prologue=True, save_path=None):
+        self.game = Game(chapter, save_path=save_path)
         self.play_prologue = play_prologue
         self.intro = StorySamples(PROLOGUE_MANIFEST) if play_prologue else None
         self.phase = "prologue" if play_prologue else "game"
@@ -46,6 +46,10 @@ class Adventure:
             return
         if not self.focused:
             return
+        if event.type == pygame.KEYDOWN and event.key == pygame.K_F9 and self.phase != "arrival":
+            if self.game.load_checkpoint():
+                self.phase = "game"
+            return
         if self.phase == "prologue":
             if event.type == pygame.KEYDOWN and not getattr(event, "repeat", False):
                 if event.key == pygame.K_ESCAPE:
@@ -56,9 +60,9 @@ class Adventure:
                     return
             self.intro.handle_event(event)
         elif self.phase == "game":
-            previous_state = self.game.state
+            previous_restart = self.game.restart_serial
             self.game.handle_event(event, window_size)
-            if self.play_prologue and self.game.state is not previous_state:
+            if self.play_prologue and self.game.restart_serial != previous_restart:
                 self.intro.select(0)
                 self.intro.paused = False
                 self.phase = "prologue"
@@ -68,6 +72,8 @@ class Adventure:
     def update(self, direction, dt):
         if not self.focused:
             return
+        if self.phase != "game":
+            self.game.toast_time = max(0, self.game.toast_time - dt)
         if self.phase == "prologue":
             self.intro.update(dt)
             if self.intro.index == len(self.intro.shots) - 1 and self.intro.elapsed >= self.intro.shots[-1]["duration_seconds"]:
@@ -87,9 +93,11 @@ class Adventure:
             return
         if self.phase == "prologue":
             self.intro.draw(canvas, controls=False)
-            text = "ENTER Reveal / Next    P Pause / Resume    ESC Skip to lobby"
+            text = "ENTER Reveal / Next    P Pause / Resume    ESC Skip to lobby    F9 Resume checkpoint"
             if self.intro.paused:
                 text = "PAUSED  |  P Resume    ESC Skip to lobby"
+            if self.game.toast_time > 0:
+                text = self.game.toast
             label = self.hint_font.render(text, True, (130, 153, 151))
             canvas.blit(label, label.get_rect(midtop=(640, 690)))
             return

@@ -1,6 +1,6 @@
 # The Way Home — Python graphical game development plan
 
-Created: 2 December 2026. Status: the lobby and ruins chapter are playable through badge recovery, diary scanning, and successful Rewinder calibration. The crossing and living past remain future work.
+Created: 2 December 2026. Updated: 7 December 2026. Status: the complete original story is playable from animated prologue through the ruins, crossing, restored living laboratory, and all five endings. Local checkpoints are implemented; release polish remains.
 
 ## 1. Decisions already made
 
@@ -98,17 +98,17 @@ Keep the terminal version available as a reference while developing the graphica
 - [x] Four-lever breaker puzzle, original rules and hints, power feedback, and a lobby completion interaction.
 - [x] Session state preserved across panels; pause and confirmed restart.
 - [x] Physical inventory for the staff badge and recovered diary pages.
-- [ ] Dialogue interfaces and disk save/load.
+- [x] Dialogue interfaces and atomic local JSON checkpoints with F5/F9 and continue.
 - [x] Ruins corridor and control room with collision, backtracking, and fade transitions.
 - [x] Badge recovery, legacy clearance, diary recovery, and the original calibration puzzle.
 - [x] Twelve-shot prologue review player with captions, motion, and numbered screenshots.
 - [x] Integrated animated prologue, arrival fade, and continuous play through all existing levels.
-- [ ] Crossing sequence, NPCs, FADE gameplay, and endings.
-- [ ] Save/load, sound, settings, and complete-game packaging.
+- [x] Crossing sequence, six living-base spaces, four NPCs, action-based FADE, and all five endings.
+- [ ] Sound/music, extensive settings, native release packaging and broader manual playtesting.
 
 The room is currently a finished background image with a separate character and effects. It is **not yet a tile-based level or a collection of independently editable furniture objects**. Full-room backgrounds are a reasonable approach for a small narrative game. Separate foreground layers and interactive object overlays can be added where necessary.
 
-Automated checks include a complete collision-safe walking route from the initial lobby spawn through the ruins chapter to Rewinder calibration, plus the prologue timeline and review controls. Source artwork is preserved. Full native manual playtesting and complete-game route testing remain future work.
+Automated checks include a complete collision-safe walking route from the initial lobby spawn through the ruins chapter to Rewinder calibration, plus the prologue timeline and review controls. Source artwork is preserved. Scripted full-story and all-ending route tests are implemented. Full native manual playtesting remains future work.
 
 ## 6. Development parts and their order
 
@@ -210,6 +210,8 @@ Tasks:
 
 ### Part 6 — Add save/load and basic game management
 
+**Implemented for the current story build.** See the current status and README for delivered scope; the tasks below retain the original design intent.
+
 **Goal:** make the growing game practical to play over more than one session.
 
 Tasks:
@@ -236,7 +238,7 @@ each shot to life. Escape skips into gameplay; Enter reveals/advances; P pauses.
 Focus loss pauses playback, and confirmed New game replays the prologue.
 The numbered review player remains at `Launch Prologue.command`, with screenshots
 in `reference/storyboard/prologue/README.md`. Source artwork is preserved.
-Audio, detailed character animation, and the crossing sequence remain future work.
+The crossing is implemented with its rules, will gate, and arrival in the renewed laboratory. Audio and detailed character animation remain polish work.
 
 Tasks:
 
@@ -251,6 +253,8 @@ Tasks:
 **Done when:** the player understands the catastrophe, the personal reason for returning, the danger of the younger self, and the rules of FADE before entering the past.
 
 ### Part 8 — Build the living laboratory and dialogue
+
+**Implemented for the current story build.** See the current status and README for delivered scope; the tasks below retain the original design intent.
 
 **Goal:** explore the same place before the disaster and speak with its people.
 
@@ -267,6 +271,8 @@ Tasks:
 **Done when:** the player can travel between the required areas, speak to David, present the correct evidence, and see FADE change only for intended paid actions.
 
 ### Part 9 — Complete puzzles, branches, and endings
+
+**Implemented for the current story build.** See the current status and README for delivered scope; the tasks below retain the original design intent.
 
 **Goal:** make every original outcome reachable through the graphical game.
 
@@ -415,13 +421,14 @@ Implemented on 2 December 2026:
 - Part 4: the complete original breaker puzzle, original hints, restored-power feedback, and a working route into the next chapter.
 - Part 5: two matching rooms, room transitions and backtracking, both badge-recovery choices, legacy clearance, diary/remark recovery, and the original calibration puzzle with failure hints and fallback choices.
 
-The current endpoint is **Coordinates locked / The Rewinder is ready**. Crossing into the past, NPC conversations, FADE gameplay, and the five endings remain future work.
+The story now reaches **all five endings** after the crossing into the living laboratory. David's two evidence branches, coolant puzzle and sabotage, override, assault confirmation, younger-self contact, and FADE failure are implemented. The restored lobby, corridor and preparation room preserve the ruined architecture; coolant, hall and canteen complete the past chapter.
 
 ### Current launchers
 
-- `Launch The Way Home.command`: animated prologue followed by both connected levels.
+- `Launch The Way Home.command`: complete story from prologue through all five endings; add `--continue` to load the full-story slot.
 - `Launch Lobby.command`: skip the prologue and play both levels from the lobby.
 - `Launch Ruins.command`: start Chapter 2 with the lobby solved, without giving the player the badge, diary, or calibration solution.
+- `Launch Past.command`: direct preview of the restored living base with prior evidence collected and past choices untouched.
 - `Launch Prologue.command`: watch or browse all 12 numbered cinematic prologue shots; separate from game progress.
 - Equivalent direct Python command: `python main.py --chapter ruins`.
 
@@ -436,4 +443,4 @@ Controls remain WASD/arrows to move, E to interact, F to scan, J for journal, an
 - `preview-ruins-corridor.png`, `preview-ruins-control-room.png`, `preview-diary.png`, `preview-inventory.png`, and `preview-calibration.png`: screenshots from an actual input-driven playthrough.
 - `tests/test_ruins.py`: chapter progression, reachability, gates, input, and backtracking regression checks.
 
-Progress remains session-only. **Part 6 (save/load and checkpoints)** remains a supporting milestone. The **Part 7 prologue** is animated and integrated into game startup; the numbered review launcher remains available for refinements. Crossing and the living laboratory in Part 8 remain future work, keeping all current puzzle and style references intact.
+Progress now supports atomic local checkpoints. **Parts 6–9 are implemented for the original story**: F5/F9 and continue, animated prologue, crossing, restored living base, dialogue, remaining puzzles, action-based FADE and five endings. Direct chapter launchers use separate save slots. **Part 10** remains release polish: sound, more animation/accessibility settings, native packaging and broad manual testing. See `STORY_ROUTES.md` and `reference/review/complete-game/README.md` for branch validation and screenshots.

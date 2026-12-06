@@ -8,8 +8,9 @@ import pygame
 
 from .state import LobbyState
 from .ui import UI
-from .world import Lobby, SIZE, make_glow
+from .world import Lobby, SIZE, ROOT, make_glow
 from .rooms import ROOMS
+from .past import PastChapter
 
 
 def viewport(window_size):
@@ -29,7 +30,7 @@ def canvas_position(point, window_size):
 class Game:
     SCAN_DURATION = 1.8
 
-    def __init__(self, chapter="lobby"):
+    def __init__(self, chapter="lobby", save_path=None):
         self.world = Lobby()
         self.ui = UI()
         self.state = LobbyState()
@@ -51,19 +52,34 @@ class Game:
         self.transition_time = 0.0
         self.pending_room = None
         self.transition_applied = False
+        self.transition_duration = 0.5
         self.message_title = ""
         self.message_text = ""
         collected = Path(__file__).resolve().parent.parent / "assets" / "ruins-corridor-collected.png"
         self.collected_patch = pygame.transform.scale(pygame.image.load(collected).convert(), SIZE)
-        if chapter == "ruins":
+        self.past = PastChapter(self)
+        self.save_path = save_path
+        self.restart_serial = 0
+        if chapter in ("ruins", "past"):
             self.state.finish_scan()
             self.state.pull(1)
             self.state.pull(3)
             self.state.complete = True
             self.world.enter("corridor")
+        if chapter == "past":
+            self.state.recover_badge()
+            self.state.recover_diary()
+            self.state.calibrate("2322")
+            self.state.past = True
+            self.state.add_note("crossing_rules")
+            self.state.add_note("archive_promise")
+            self.world.enter("past_lobby")
+            self.past.show("arrival")
 
     @property
     def objective(self):
+        if self.state.past:
+            return "Use the override or choose another way." if self.state.david_ready else "Find David. Stop the human trial."
         if self.world.room_id != "lobby":
             if self.state.calibrated:
                 return "Coordinates locked. The Rewinder is ready."
@@ -85,12 +101,13 @@ class Game:
                 return target
         return None
 
-    def travel(self, room_id, position=None):
+    def travel(self, room_id, position=None, duration=0.5):
         if not self.state.power or (room_id == "control" and not self.state.badge):
             return False
         self.pending_room = (room_id, position)
         self.transition_time = 0
         self.transition_applied = False
+        self.transition_duration = duration
         self.mode = "transition"
         return True
 
@@ -100,6 +117,49 @@ class Game:
 
     def notify(self, text):
         self.toast, self.toast_time = text, 3.5
+
+    def checkpoint(self, announce=False):
+        if self.save_path is None:
+            return False
+        from .savegame import write_checkpoint
+        try:
+            saved = write_checkpoint(self, self.save_path)
+        except OSError:
+            self.notify("Checkpoint could not be written. Your current session is still intact.")
+            return False
+        if announce:
+            self.notify("Checkpoint saved. F9 to resume." if saved else "Finish the scan or room transition before saving.")
+        return saved
+
+    def load_checkpoint(self):
+        if self.save_path is None:
+            self.notify("No checkpoint path is configured.")
+            return False
+        from .savegame import read_checkpoint
+        try:
+            data, state = read_checkpoint(self.save_path)
+            # Load artwork before replacing live state, so an unavailable asset cannot corrupt this session.
+            self.world.enter(data["room"], data["position"])
+        except (OSError, ValueError, KeyError, TypeError, AttributeError, pygame.error):
+            self.notify("No usable checkpoint found. Your current session is unchanged.")
+            return False
+        self.state = state
+        self.mode, self.return_mode = data["mode"], data["return_mode"]
+        self.world.player.facing = data["facing"]
+        self.past = PastChapter(self)
+        for name, value in data["story"].items():
+            if name in ("selection", "answer", "feedback", "vent"):
+                setattr(self.past, name, value)
+        for name, value in data["ui"].items():
+            if name in ("selected_lever", "journal_index", "inventory_index", "code_input", "message_title", "message_text"):
+                setattr(self, name, value)
+        if self.mode == "past_ending":
+            self.past.show_ending()
+        self.pending_room = None
+        self.ui.frame_mode = None
+        self.flash_time = self.power_transition = self.scan_time = 0
+        self.notify("Checkpoint restored.")
+        return True
 
     def close(self):
         if self.mode in ("journal", "inventory"):
@@ -135,6 +195,9 @@ class Game:
 
     def interact(self):
         target = self.nearby()
+        if self.state.past:
+            self.past.interact(target)
+            return
         if target == "breaker":
             self.world.player.facing = "up"
             self.mode = "board" if self.state.scanned else "inspect"
@@ -202,6 +265,21 @@ class Game:
                 self.power_transition = 0.7
 
     def perform(self, action):
+        if action == "save":
+            self.checkpoint(announce=True)
+            return
+        if action == "load":
+            self.load_checkpoint()
+            return
+        if self.past.active and action.startswith("story_"):
+            self.past.choose(int(action.split("_")[1]))
+            return
+        if self.past.active and action == "close":
+            self.past.handle_event(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_ESCAPE))
+            return
+        if action == "crossing" and self.mode == "ready":
+            self.past.crossing()
+            return
         if action == "close":
             self.close()
         elif action == "journal":
@@ -252,6 +330,9 @@ class Game:
             self.code_input = ""
             self.pending_room = None
             self.inventory_index = 0
+            self.past = PastChapter(self)
+            self.restart_serial += 1
+            self.checkpoint()
         elif action == "quit" and self.mode == "pause":
             self.running = False
 
@@ -269,7 +350,22 @@ class Game:
         if event.type != pygame.KEYDOWN or getattr(event, "repeat", False):
             return
         key = event.key
+        if key == pygame.K_F5:
+            self.checkpoint(announce=True)
+            return
+        if key == pygame.K_F9:
+            self.load_checkpoint()
+            return
         if self.mode == "transition":
+            return
+        if self.past.active:
+            entering_text = self.past.panel in ("keypad", "override")
+            if key == pygame.K_j and not entering_text:
+                self.open_journal()
+            elif key == pygame.K_i and not entering_text:
+                self.open_inventory()
+            else:
+                self.past.handle_event(event)
             return
         if key == pygame.K_ESCAPE:
             if self.mode == "world":
@@ -338,7 +434,9 @@ class Game:
                     self.code_input += character
         elif self.mode == "results" and key in (pygame.K_e, pygame.K_RETURN):
             self.mode = "board"
-        elif key == pygame.K_RETURN and self.mode in ("restored", "door", "pause", "message", "diary_results", "rubble_results", "ready"):
+        elif self.mode == "ready" and key in (pygame.K_e, pygame.K_RETURN):
+            self.past.crossing()
+        elif key == pygame.K_RETURN and self.mode in ("restored", "door", "pause", "message", "diary_results", "rubble_results"):
             self.close()
 
     def update(self, direction, dt):
@@ -347,12 +445,14 @@ class Game:
         self.world.update(direction if self.mode == "world" else (0, 0), dt)
         if self.mode == "transition":
             self.transition_time += dt
-            if self.transition_time >= 0.25 and not self.transition_applied:
+            if self.transition_time >= self.transition_duration / 2 and not self.transition_applied:
                 self.world.enter(*self.pending_room)
                 self.transition_applied = True
-            if self.transition_time >= 0.5:
+            if self.transition_time >= self.transition_duration:
                 self.mode = "world"
                 self.pending_room = None
+                self.past.on_arrival()
+                self.checkpoint()
         if self.mode == "scan":
             self.scan_time += dt
             if self.scan_time >= self.SCAN_DURATION:
@@ -369,9 +469,15 @@ class Game:
             # Reading a journal does not unexpectedly close it when the timer ends.
             if self.power_transition == 0 and self.mode == "board":
                 self.mode = "restored"
+        self.past.update(dt)
 
     def draw(self, canvas, mouse=None):
-        self.world.draw(canvas, show_hint=False)
+        opacity = 255 - round(self.state.fade * 1.6) if self.state.past else 255
+        if self.state.ending == "E":
+            opacity = max(0, round(opacity - self.past.ending_time * 90))
+        self.world.draw(canvas, show_hint=False, player_alpha=opacity)
+        if self.state.past:
+            self.past.draw_signs(canvas)
         if self.state.power and self.world.room_id == "lobby":
             canvas.blit(self.online_glow, (405, 240), special_flags=pygame.BLEND_RGB_ADD)
             pygame.draw.rect(canvas, (99, 204, 166), (500, 377, 238, 3))
@@ -391,7 +497,8 @@ class Game:
         if self.mode == "transition":
             fade = pygame.Surface(SIZE)
             fade.fill((3, 11, 16))
-            fade.set_alpha(round(255 * max(0, 1 - abs(self.transition_time - 0.25) / 0.25)))
+            half = self.transition_duration / 2
+            fade.set_alpha(round(255 * max(0, 1 - abs(self.transition_time - half) / half)))
             canvas.blit(fade, (0, 0))
 
 
@@ -403,9 +510,10 @@ def present(screen, canvas):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="The Way Home: prologue, lobby and ruins chapter")
-    parser.add_argument("--chapter", choices=("lobby", "ruins"), help="Start directly in a chapter, skipping the prologue")
+    parser = argparse.ArgumentParser(description="The Way Home: prologue, ruins, restored past and five endings")
+    parser.add_argument("--chapter", choices=("lobby", "ruins", "past"), help="Start directly in a chapter, skipping the prologue")
     parser.add_argument("--skip-prologue", action="store_true", help="Start in the lobby immediately")
+    parser.add_argument("--continue", dest="resume", action="store_true", help="Resume the local checkpoint")
     parser.add_argument("--frames", type=int, default=0)
     parser.add_argument("--screenshot", type=Path)
     parser.add_argument("--headless", action="store_true")
@@ -418,10 +526,13 @@ def main():
     pygame.font.init()
     try:
         screen = pygame.display.set_mode(SIZE, pygame.RESIZABLE)
-        pygame.display.set_caption("The Way Home | The ruined base")
+        pygame.display.set_caption("The Way Home")
         canvas = pygame.Surface(SIZE).convert()
         from .session import Adventure
-        game = Adventure(chapter=args.chapter or "lobby", play_prologue=args.chapter is None and not args.skip_prologue)
+        checkpoint_name = f"checkpoint-{args.chapter}.json" if args.chapter else "checkpoint.json"
+        game = Adventure(chapter=args.chapter or "lobby", play_prologue=args.chapter is None and not args.skip_prologue, save_path=ROOT / "saves" / checkpoint_name)
+        if args.resume and game.game.load_checkpoint():
+            game.phase = "game"
         clock = pygame.time.Clock()
         frame = 0
         while game.running:
