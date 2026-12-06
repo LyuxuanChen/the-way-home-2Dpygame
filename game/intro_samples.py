@@ -16,6 +16,7 @@ import pygame
 
 from .app import present
 from .world import ROOT, SIZE
+from .cinematic_effects import CinematicEffects
 
 MANIFEST = ROOT / "assets" / "cutscenes" / "samples" / "shots.json"
 PROLOGUE_MANIFEST = ROOT / "assets" / "cutscenes" / "prologue" / "shots.json"
@@ -73,6 +74,7 @@ class StorySamples:
         self.running = True
         self.paused = False
         self.previous_index = None
+        self.effects = CinematicEffects()
 
     def character_count(self):
         shot = self.shots[self.index]
@@ -146,7 +148,7 @@ class StorySamples:
         amount = min(1, max(0, elapsed / shot["duration_seconds"]))
         eased = amount * amount * (3 - 2 * amount)
         motion = shot.get("motion", "push")
-        zoom = {"hold": 1.0, "pull": 1.025 - 0.025 * eased, "pan_left": 1.03, "pan_right": 1.03, "tremor": 1.015}.get(motion, 1 + 0.025 * eased)
+        zoom = {"hold": 1.0, "drift": 1.018 + 0.008 * eased, "pull": 1.025 - 0.025 * eased, "pan_left": 1.03, "pan_right": 1.03, "tremor": 1.015}.get(motion, 1 + 0.025 * eased)
         scale = max(ART_RECT.width / image.get_width(), ART_RECT.height / image.get_height()) * zoom
         dimensions = (max(ART_RECT.width, round(image.get_width() * scale)), max(ART_RECT.height, round(image.get_height() * scale)))
         picture = pygame.transform.scale(image, dimensions)
@@ -154,10 +156,14 @@ class StorySamples:
         if motion in ("pan_left", "pan_right"):
             travel = (dimensions[0] - ART_RECT.width) // 2
             destination.x += round((2 * eased - 1) * travel * (1 if motion == "pan_right" else -1))
+        elif motion == "drift":
+            destination.move_ip(round(2 * math.sin(elapsed * 0.6)), round(1.5 * math.sin(elapsed * 0.45)))
         elif motion == "tremor":
             strength = max(0, 1 - elapsed / 1.1)
             destination.move_ip(round(math.sin(elapsed * 31) * 3 * strength), round(math.cos(elapsed * 23) * 2 * strength))
         canvas.blit(picture, destination)
+        effects = self.effects.draw(shot.get("ambient"), elapsed)
+        canvas.blit(pygame.transform.scale(effects, dimensions), destination)
 
     def draw(self, canvas, controls=True):
         canvas.fill((5, 11, 16))
@@ -238,7 +244,7 @@ class StorySamples:
             "",
             "Twelve connected shots, with editable captions and a screenshot for every shot.",
             "Use the shot numbers when requesting edits. This is a review pass; the prologue",
-            "is available in its own player while the playable adventure keeps its current startup.",
+            "is also the opening of the connected game launched with `python main.py`.",
             "",
             "![All 12 numbered shots](overview.png)",
             "",
@@ -253,9 +259,9 @@ class StorySamples:
             "- The last shot holds so it can be reviewed.",
             "",
             f"The automatic sequence lasts {sum(shot['duration_seconds'] for shot in self.shots):.0f} seconds.",
-            "Motion is deliberately brief: camera moves, a two-state disappearance, a photo",
-            "match dissolve, a restrained accident tremor, a pause in the loss caption, and the final title.",
-            "Audio and more detailed character/ambient animation can be refined after review.",
+            "Motion includes camera drift, water ripples, drifting dust, light variation,",
+            "machine pulses, sparks, embers, rain, a two-state disappearance, a photo",
+            "match dissolve, a restrained accident tremor, and the final title. Audio is not added yet.",
             "Artwork was generated with the built-in image tool; [exact prompts](GENERATION_PROMPTS.json) are tracked.",
             "Captions and timing: `assets/cutscenes/prologue/shots.json` in the project root.",
             "",
@@ -266,7 +272,7 @@ class StorySamples:
                 f"## Shot {index:02d} — {shot['title']}", "",
                 f"**Caption:** {caption}", "",
                 f"**Framing:** {shot['lens_reference']}.", "",
-                f"**Motion:** {shot.get('motion', 'push')}. **Duration:** {shot['duration_seconds']:g} seconds.", "",
+                f"**Motion:** {shot.get('motion', 'push')}. **Ambient effect:** {shot.get('ambient', 'none')}. **Duration:** {shot['duration_seconds']:g} seconds.", "",
                 f"![Shot {index:02d}](\u003c{shot['id']}-preview.png\u003e)", "",
             ])
             if shot.get("frames"):

@@ -403,8 +403,9 @@ def present(screen, canvas):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="The Way Home: lobby and ruins chapter")
-    parser.add_argument("--chapter", choices=("lobby", "ruins"), default="lobby")
+    parser = argparse.ArgumentParser(description="The Way Home: prologue, lobby and ruins chapter")
+    parser.add_argument("--chapter", choices=("lobby", "ruins"), help="Start directly in a chapter, skipping the prologue")
+    parser.add_argument("--skip-prologue", action="store_true", help="Start in the lobby immediately")
     parser.add_argument("--frames", type=int, default=0)
     parser.add_argument("--screenshot", type=Path)
     parser.add_argument("--headless", action="store_true")
@@ -419,16 +420,13 @@ def main():
         screen = pygame.display.set_mode(SIZE, pygame.RESIZABLE)
         pygame.display.set_caption("The Way Home | The ruined base")
         canvas = pygame.Surface(SIZE).convert()
-        game = Game(chapter=args.chapter)
+        from .session import Adventure
+        game = Adventure(chapter=args.chapter or "lobby", play_prologue=args.chapter is None and not args.skip_prologue)
         clock = pygame.time.Clock()
         frame = 0
         while game.running:
             dt = 1 / 60 if args.headless else min(clock.tick(60) / 1000, 0.05)
             for event in pygame.event.get():
-                if event.type == pygame.WINDOWFOCUSLOST:
-                    if game.mode == "world":
-                        game.mode = "pause"
-                    dt = 0
                 game.handle_event(event, screen.get_size())
             keys = pygame.key.get_pressed()
             direction = (

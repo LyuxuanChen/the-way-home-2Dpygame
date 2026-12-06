@@ -348,4 +348,4 @@ class UI:
         elif app.mode == "pause":
             self.draw_message(canvas, app, "PAUSED", "You can take your time in the ruins. Reading and exploring have no FADE cost.\n\nProgress is kept for this session. Restarting or quitting begins the adventure again. Saving is not available yet.", [("close", "RESUME"), ("restart_prompt", "NEW GAME"), ("quit", "QUIT")])
         elif app.mode == "restart":
-            self.draw_message(canvas, app, "RESTART THE ADVENTURE?", "This will clear this session's discoveries, inventory, puzzle progress, and restored power, and return you to the lobby.", [("restart", "START AGAIN"), ("close", "KEEP EXPLORING")])
+            self.draw_message(canvas, app, "RESTART THE ADVENTURE?", "This will clear this session's discoveries, inventory, puzzle progress, and restored power, and start the adventure again.", [("restart", "START AGAIN"), ("close", "KEEP EXPLORING")])

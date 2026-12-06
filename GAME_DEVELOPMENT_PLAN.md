@@ -102,7 +102,8 @@ Keep the terminal version available as a reference while developing the graphica
 - [x] Ruins corridor and control room with collision, backtracking, and fade transitions.
 - [x] Badge recovery, legacy clearance, diary recovery, and the original calibration puzzle.
 - [x] Twelve-shot prologue review player with captions, motion, and numbered screenshots.
-- [ ] Prologue integration, crossing sequence, NPCs, FADE gameplay, and endings.
+- [x] Integrated animated prologue, arrival fade, and continuous play through all existing levels.
+- [ ] Crossing sequence, NPCs, FADE gameplay, and endings.
 - [ ] Save/load, sound, settings, and complete-game packaging.
 
 The room is currently a finished background image with a separate character and effects. It is **not yet a tile-based level or a collection of independently editable furniture objects**. Full-room backgrounds are a reasonable approach for a small narrative game. Separate foreground layers and interactive object overlays can be added where necessary.
@@ -227,13 +228,15 @@ Tasks:
 
 **Goal:** convey the background through images, motion, sound, and text.
 
-**Review pass implemented:** all 12 prologue shots are connected in a standalone
-Python player. It includes editable typewriter captions, camera moves, a two-state
-David disappearance, a photograph match dissolve, an accident tremor, and the
-final title. Run `bash "./Launch Prologue.command"`; review the numbered images in
-`reference/storyboard/prologue/README.md`. The approved first two plates are
-preserved. Audio, detailed ambient/character animation, normal-startup integration,
-and the crossing sequence remain future work after this visual review.
+**Prologue integrated:** `python main.py` and `Launch The Way Home.command` play
+all 12 shots, then fade into the unsolved lobby. Editable typewriter captions,
+camera drift, dust, water ripples, lamp variation, machine pulses, sparks, embers,
+rain, David's disappearance, the photograph dissolve, and the final title bring
+each shot to life. Escape skips into gameplay; Enter reveals/advances; P pauses.
+Focus loss pauses playback, and confirmed New game replays the prologue.
+The numbered review player remains at `Launch Prologue.command`, with screenshots
+in `reference/storyboard/prologue/README.md`. Source artwork is preserved.
+Audio, detailed character animation, and the crossing sequence remain future work.
 
 Tasks:
 
@@ -416,7 +419,8 @@ The current endpoint is **Coordinates locked / The Rewinder is ready**. Crossing
 
 ### Current launchers
 
-- `Launch Lobby.command`: start from the beginning and play both levels continuously.
+- `Launch The Way Home.command`: animated prologue followed by both connected levels.
+- `Launch Lobby.command`: skip the prologue and play both levels from the lobby.
 - `Launch Ruins.command`: start Chapter 2 with the lobby solved, without giving the player the badge, diary, or calibration solution.
 - `Launch Prologue.command`: watch or browse all 12 numbered cinematic prologue shots; separate from game progress.
 - Equivalent direct Python command: `python main.py --chapter ruins`.
@@ -432,4 +436,4 @@ Controls remain WASD/arrows to move, E to interact, F to scan, J for journal, an
 - `preview-ruins-corridor.png`, `preview-ruins-control-room.png`, `preview-diary.png`, `preview-inventory.png`, and `preview-calibration.png`: screenshots from an actual input-driven playthrough.
 - `tests/test_ruins.py`: chapter progression, reachability, gates, input, and backtracking regression checks.
 
-Progress remains session-only. **Part 6 (save/load and checkpoints)** remains a supporting milestone. The standalone **Part 7 prologue review pass** is now available; refine it from shot-number feedback before integrating it into game startup. Crossing and the living laboratory in Part 8 remain future work, keeping all current puzzle and style references intact.
+Progress remains session-only. **Part 6 (save/load and checkpoints)** remains a supporting milestone. The **Part 7 prologue** is animated and integrated into game startup; the numbered review launcher remains available for refinements. Crossing and the living laboratory in Part 8 remain future work, keeping all current puzzle and style references intact.

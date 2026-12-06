@@ -1,11 +1,32 @@
-# The Way Home — lobby and ruins chapter
+# The Way Home — animated prologue and connected chapters
 
 A story-driven pixel-art puzzle adventure built with Python and pygame-ce.
 Explore an abandoned laboratory, recover evidence, and restore a machine that
 could change the past.
 
-The current playable build includes the lobby, ruins corridor, and control room,
-ending when the Rewinder's revised coordinates have been calibrated.
+One Python entry point now connects the animated 12-shot prologue, lobby, ruins
+corridor, and control room, ending when the Rewinder's revised coordinates have
+been calibrated. All existing levels play continuously in one window.
+
+## Start the full game on Mac
+
+Double-click **Launch The Way Home.command**, or run it from Terminal:
+
+```bash
+bash "./Launch The Way Home.command"
+```
+
+The launcher uses this project's `.venv`, creating it and installing pygame-ce
+if needed. With your environment already activated, `python main.py` does the
+same thing. The prologue enters the lobby automatically after its final shot.
+
+During the prologue: **Enter/Space** reveals text, then advances; **P** pauses;
+**Esc** skips to the lobby. When gameplay starts: **WASD/arrows** walk, **E**
+interacts, **F** scans, **J** opens the journal, and **I** opens inventory.
+Choosing **New game** in the pause menu replays the prologue after confirmation.
+
+Flow: **prologue → lobby → ruins corridor ↔ control room → calibration**.
+The crossing into the past and later story chapters remain future work.
 
 ![The ruins corridor](preview-ruins-corridor.png)
 
@@ -27,8 +48,11 @@ and use those numbers when requesting changes.
 
 ![All 12 prologue shots](reference/storyboard/prologue/overview.png)
 
-This review player is separate from the playable adventure's startup. Captions,
-timing, and camera moves are editable in `assets/cutscenes/prologue/shots.json`.
+The same prologue now opens the full game; the review launcher remains available
+for browsing individual shots. Captions, timing, camera moves, and ambient effects
+are editable in `assets/cutscenes/prologue/shots.json`. Every shot includes live
+motion: camera drift, motes, ripples, lamp variation, machine pulses, sparks,
+embers, or rain. These pixel effects render in Python over the preserved artwork.
 Source artwork and exact generation prompts are tracked alongside the preview.
 
 ### Original two-shot samples
@@ -67,14 +91,17 @@ It is a chapter starting point, not a loaded save.
 
 ## Play continuously from the beginning
 
-Double-click **Launch Lobby.command**, or run:
+Double-click **Launch The Way Home.command**, or run:
 
 ```bash
-bash "./Launch Lobby.command"
+bash "./Launch The Way Home.command"
 ```
 
 The Mac launcher uses this checkout's `.venv`. If needed, it creates the
 environment and installs `requirements.txt`.
+
+For a direct lobby start without the prologue, use **Launch Lobby.command**,
+`python main.py --chapter lobby`, or `python main.py --skip-prologue`.
 
 ## Chapter 1 — restore power
 
@@ -154,7 +181,9 @@ network is required after pygame-ce has been installed.
 
 ## Code and assets
 
-- `main.py`: entry point and command-line chapter selection.
+- `main.py`: full-game entry point and optional direct chapter selection.
+- `game/session.py`: prologue playback, skip/pause handling, arrival fade, and continuous gameplay.
+- `game/cinematic_effects.py`: animated pixel dust, ripples, lights, machine pulses, sparks, embers, and rain.
 - `game/app.py`: event loop, scene transitions, interaction flow, and scanning.
 - `game/state.py`: clues, inventory, relay rules, and calibration transformation.
 - `game/rooms.py`: room artwork names, floor geometry, obstacles, entrances, and target areas.
@@ -198,4 +227,12 @@ checks cover the complete 12-shot timeline, caption timing and emotional pause,
 the disappearance state change, review labels, and keyboard navigation.
 
 The screenshots were also captured along an input-driven playthrough. These
-headless checks do not replace native manual playtesting.
+headless checks do not replace native manual playtesting. Connected-session
+checks cover automatic arrival, skipping without accidental interactions, focus
+loss, new-game replay, movement in every prologue shot, and a route through both
+levels to calibration success.
+
+The connected build passes 36 automated tests. Its normal Mac launcher was
+smoke-tested in a native window ([opening screenshot](reference/storyboard/prologue/connected-start.png)).
+A 6,100-frame headless run of the same entry point passed through the entire
+prologue and arrival fade into the [unsolved lobby](reference/storyboard/prologue/connected-lobby.png).

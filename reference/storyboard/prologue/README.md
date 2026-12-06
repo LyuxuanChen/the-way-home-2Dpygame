@@ -2,7 +2,7 @@
 
 Twelve connected shots, with editable captions and a screenshot for every shot.
 Use the shot numbers when requesting edits. This is a review pass; the prologue
-is available in its own player while the playable adventure keeps its current startup.
+is also the opening of the connected game launched with `python main.py`.
 
 ![All 12 numbered shots](overview.png)
 
@@ -17,9 +17,9 @@ To start at a particular shot: `bash "./Launch Prologue.command" --shot 6`.
 - The last shot holds so it can be reviewed.
 
 The automatic sequence lasts 99 seconds.
-Motion is deliberately brief: camera moves, a two-state disappearance, a photo
-match dissolve, a restrained accident tremor, a pause in the loss caption, and the final title.
-Audio and more detailed character/ambient animation can be refined after review.
+Motion includes camera drift, water ripples, drifting dust, light variation,
+machine pulses, sparks, embers, rain, a two-state disappearance, a photo
+match dissolve, a restrained accident tremor, and the final title. Audio is not added yet.
 Artwork was generated with the built-in image tool; [exact prompts](GENERATION_PROMPTS.json) are tracked.
 Captions and timing: `assets/cutscenes/prologue/shots.json` in the project root.
 
@@ -29,7 +29,7 @@ Captions and timing: `assets/cutscenes/prologue/shots.json` in the project root.
 
 **Framing:** 18-24mm equivalent; extreme wide across the river.
 
-**Motion:** push. **Duration:** 8 seconds.
+**Motion:** push. **Ambient effect:** river. **Duration:** 8 seconds.
 
 ![Shot 01](<shot-01-city-preview.png>)
 
@@ -39,7 +39,7 @@ Captions and timing: `assets/cutscenes/prologue/shots.json` in the project root.
 
 **Framing:** 50mm equivalent; intimate doorway-framed domestic view.
 
-**Motion:** push. **Duration:** 9 seconds.
+**Motion:** push. **Ambient effect:** dust. **Duration:** 9 seconds.
 
 ![Shot 02](<shot-02-home-preview.png>)
 
@@ -49,7 +49,7 @@ Captions and timing: `assets/cutscenes/prologue/shots.json` in the project root.
 
 **Framing:** 24mm equivalent; low, wide laboratory shot.
 
-**Motion:** pan_right. **Duration:** 10 seconds.
+**Motion:** pan_right. **Ambient effect:** machine. **Duration:** 10 seconds.
 
 ![Shot 03](<shot-03-rewinder-preview.png>)
 
@@ -59,7 +59,7 @@ Captions and timing: `assets/cutscenes/prologue/shots.json` in the project root.
 
 **Framing:** 85mm equivalent; archival interview close-up.
 
-**Motion:** hold. **Duration:** 7 seconds.
+**Motion:** drift. **Ambient effect:** archive. **Duration:** 7 seconds.
 
 ![Shot 04](<shot-04-david-preview.png>)
 
@@ -69,7 +69,7 @@ Captions and timing: `assets/cutscenes/prologue/shots.json` in the project root.
 
 **Framing:** 35mm equivalent; symmetrical machine and observation area.
 
-**Motion:** push. **Duration:** 8 seconds.
+**Motion:** push. **Ambient effect:** trial. **Duration:** 8 seconds.
 
 ![Shot 05](<shot-05-trial-preview.png>)
 
@@ -79,7 +79,7 @@ Captions and timing: `assets/cutscenes/prologue/shots.json` in the project root.
 
 **Framing:** Locked medium-wide; two states of the same composition.
 
-**Motion:** hold. **Duration:** 9 seconds.
+**Motion:** hold. **Ambient effect:** paradox. **Duration:** 9 seconds.
 
 ![Shot 06](<shot-06-paradox-preview.png>)
 
@@ -93,7 +93,7 @@ Captions and timing: `assets/cutscenes/prologue/shots.json` in the project root.
 
 **Framing:** 18mm equivalent; high, fractured laboratory composition.
 
-**Motion:** tremor. **Duration:** 6 seconds.
+**Motion:** tremor. **Ambient effect:** sparks. **Duration:** 6 seconds.
 
 ![Shot 07](<shot-07-accident-preview.png>)
 
@@ -103,7 +103,7 @@ Captions and timing: `assets/cutscenes/prologue/shots.json` in the project root.
 
 **Framing:** 100mm equivalent; personal photograph in a young soot-covered hand.
 
-**Motion:** hold. **Duration:** 9 seconds.
+**Motion:** drift. **Ambient effect:** embers. **Duration:** 9 seconds.
 
 ![Shot 08](<shot-08-loss-preview.png>)
 
@@ -113,7 +113,7 @@ Captions and timing: `assets/cutscenes/prologue/shots.json` in the project root.
 
 **Framing:** Match cut to the same photograph held by an aged hand.
 
-**Motion:** pull. **Duration:** 7 seconds.
+**Motion:** pull. **Ambient effect:** quiet. **Duration:** 7 seconds.
 
 ![Shot 09](<shot-09-years-preview.png>)
 
@@ -123,7 +123,7 @@ Captions and timing: `assets/cutscenes/prologue/shots.json` in the project root.
 
 **Framing:** 50mm equivalent; over the shoulder, research notes and photograph.
 
-**Motion:** pan_left. **Duration:** 10 seconds.
+**Motion:** pan_left. **Ambient effect:** desk. **Duration:** 10 seconds.
 
 ![Shot 10](<shot-10-theory-preview.png>)
 
@@ -133,7 +133,7 @@ Captions and timing: `assets/cutscenes/prologue/shots.json` in the project root.
 
 **Framing:** 24mm equivalent; extreme wide architecture and small elderly engineer.
 
-**Motion:** push. **Duration:** 8 seconds.
+**Motion:** push. **Ambient effect:** rain. **Duration:** 8 seconds.
 
 ![Shot 11](<shot-11-return-preview.png>)
 
@@ -143,6 +143,6 @@ Captions and timing: `assets/cutscenes/prologue/shots.json` in the project root.
 
 **Framing:** 35mm equivalent; over the shoulder at the sealed entrance.
 
-**Motion:** push. **Duration:** 8 seconds.
+**Motion:** push. **Ambient effect:** threshold. **Duration:** 8 seconds.
 
 ![Shot 12](<shot-12-threshold-preview.png>)

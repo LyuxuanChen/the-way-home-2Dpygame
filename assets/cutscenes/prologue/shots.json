@@ -11,7 +11,8 @@
       "lens_reference": "18-24mm equivalent; extreme wide across the river",
       "duration_seconds": 8.0,
       "motion": "push",
-      "capture_seconds": 4.5
+      "capture_seconds": 4.5,
+      "ambient": "river"
     },
     {
       "id": "shot-02-home",
@@ -22,7 +23,8 @@
       "lens_reference": "50mm equivalent; intimate doorway-framed domestic view",
       "duration_seconds": 9.0,
       "motion": "push",
-      "capture_seconds": 4.5
+      "capture_seconds": 4.5,
+      "ambient": "dust"
     },
     {
       "id": "shot-03-rewinder",
@@ -33,7 +35,8 @@
       "lens_reference": "24mm equivalent; low, wide laboratory shot",
       "duration_seconds": 10.0,
       "motion": "pan_right",
-      "capture_seconds": 4.5
+      "capture_seconds": 4.5,
+      "ambient": "machine"
     },
     {
       "id": "shot-04-david",
@@ -43,8 +46,9 @@
       "caption": "DAVID: \"I'm building a way home.\"",
       "lens_reference": "85mm equivalent; archival interview close-up",
       "duration_seconds": 7.0,
-      "motion": "hold",
-      "capture_seconds": 4.5
+      "motion": "drift",
+      "capture_seconds": 4.5,
+      "ambient": "archive"
     },
     {
       "id": "shot-05-trial",
@@ -55,7 +59,8 @@
       "lens_reference": "35mm equivalent; symmetrical machine and observation area",
       "duration_seconds": 8.0,
       "motion": "push",
-      "capture_seconds": 4.5
+      "capture_seconds": 4.5,
+      "ambient": "trial"
     },
     {
       "id": "shot-06-paradox",
@@ -72,7 +77,8 @@
           "image": "shot-06-aftermath.png",
           "at_seconds": 4.2
         }
-      ]
+      ],
+      "ambient": "paradox"
     },
     {
       "id": "shot-07-accident",
@@ -83,7 +89,8 @@
       "lens_reference": "18mm equivalent; high, fractured laboratory composition",
       "duration_seconds": 6.0,
       "motion": "tremor",
-      "capture_seconds": 4.5
+      "capture_seconds": 4.5,
+      "ambient": "sparks"
     },
     {
       "id": "shot-08-loss",
@@ -93,14 +100,15 @@
       "caption": "I survived.\nMy wife, Dr. Lin, did not.",
       "lens_reference": "100mm equivalent; personal photograph in a young soot-covered hand",
       "duration_seconds": 9.0,
-      "motion": "hold",
+      "motion": "drift",
       "capture_seconds": 4.5,
       "typing_pauses": [
         {
           "at_character": 11,
           "seconds": 1.4
         }
-      ]
+      ],
+      "ambient": "embers"
     },
     {
       "id": "shot-09-years",
@@ -112,7 +120,8 @@
       "duration_seconds": 7.0,
       "motion": "pull",
       "capture_seconds": 4.5,
-      "transition": "dissolve"
+      "transition": "dissolve",
+      "ambient": "quiet"
     },
     {
       "id": "shot-10-theory",
@@ -123,7 +132,8 @@
       "lens_reference": "50mm equivalent; over the shoulder, research notes and photograph",
       "duration_seconds": 10.0,
       "motion": "pan_left",
-      "capture_seconds": 4.5
+      "capture_seconds": 4.5,
+      "ambient": "desk"
     },
     {
       "id": "shot-11-return",
@@ -134,7 +144,8 @@
       "lens_reference": "24mm equivalent; extreme wide architecture and small elderly engineer",
       "duration_seconds": 8.0,
       "motion": "push",
-      "capture_seconds": 4.5
+      "capture_seconds": 4.5,
+      "ambient": "rain"
     },
     {
       "id": "shot-12-threshold",
@@ -149,7 +160,8 @@
       "title_overlay": {
         "text": "THE WAY HOME",
         "start_seconds": 5.5
-      }
+      },
+      "ambient": "threshold"
     }
   ]
 }
