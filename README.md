@@ -28,9 +28,13 @@ source .venv/bin/activate
 python main.py
 ```
 
-The prologue enters gameplay automatically. Enter/Space reveals and advances
-captions, P pauses, and Esc skips into the lobby. F9 can resume your checkpoint
-from the prologue. The same window carries you through the entire story.
+Choose **Start from the beginning** for the prologue or **Start from the past**
+to enter the restored lab with the earlier puzzles solved. Click either option
+or select it with Up/Down and Enter. Press F9 to continue your main checkpoint.
+Starting in the past uses the separate past chapter checkpoint slot.
+
+During the prologue, Enter/Space reveals and advances captions, P pauses, and
+Esc skips into the lobby.
 
 ## Install on another computer
 
@@ -127,7 +131,7 @@ replays the prologue; direct chapter launches restart in the lobby.
 
 | Launcher | Starting point |
 |---|---|
-| `Launch The Way Home.command` | Complete story from the prologue |
+| `Launch The Way Home.command` | Opening menu with both starting points |
 | `Launch Lobby.command` | Unsolved lobby, then the rest of the game |
 | `Launch Ruins.command` | Chapter 2, lobby solved; badge, diary and calibration still required |
 | `Launch Past.command` | Restored base, prior chapters solved; David/coolant/ending choices untouched |

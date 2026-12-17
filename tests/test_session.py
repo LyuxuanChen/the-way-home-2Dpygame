@@ -6,6 +6,7 @@ os.environ["SDL_AUDIODRIVER"] = "dummy"
 os.environ["PYGAME_HIDE_SUPPORT_PROMPT"] = "1"
 
 import unittest
+from pathlib import Path
 import pygame
 
 from game.session import Adventure
@@ -36,6 +37,28 @@ class ConnectedAdventureTests(unittest.TestCase):
         self.key(pygame.K_ESCAPE)
         self.session.update((0, 0), self.session.ARRIVAL_DURATION)
         self.assertEqual(self.session.phase, "game")
+
+    def test_start_menu_can_open_the_prologue_or_jump_to_the_past(self):
+        self.session = Adventure(show_start_menu=True)
+        self.key(pygame.K_RETURN)
+        self.assertEqual(self.session.phase, "prologue")
+        self.assertFalse(self.session.game.state.power)
+
+        full_slot = Path("saves/checkpoint.json")
+        self.session = Adventure(save_path=full_slot, show_start_menu=True)
+        self.session.draw(self.canvas)
+        rect, _ = self.session.game.ui.buttons["start_1"]
+        # The game is drawn at half size with horizontal letterboxing.
+        clicked = (rect.centerx // 2 + 80, rect.centery // 2)
+        event = pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=clicked)
+        self.session.handle_event(event, window_size=(800, 360))
+        self.assertEqual(self.session.phase, "game")
+        self.assertEqual(self.session.game.world.room_id, "past_lobby")
+        self.assertEqual(self.session.game.mode, "past_arrival")
+        self.assertTrue(self.session.game.state.calibrated)
+        self.assertFalse(self.session.game.state.david_ready)
+        self.assertEqual(self.session.game.state.fade, 0)
+        self.assertEqual(self.session.game.save_path, full_slot.with_name("checkpoint-past.json"))
 
     def test_automatic_prologue_visits_all_shots_then_fades_into_unsolved_lobby(self):
         state = self.session.game.state

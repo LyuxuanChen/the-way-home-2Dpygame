@@ -567,6 +567,7 @@ def main():
             play_prologue=args.chapter is None and not args.skip_prologue,
             save_path=ROOT / "saves" / checkpoint_name,
             audio=audio,
+            show_start_menu=args.chapter is None and not args.skip_prologue and not args.demo,
         )
         if args.resume and game.game.load_checkpoint():
             game.phase = "game"
