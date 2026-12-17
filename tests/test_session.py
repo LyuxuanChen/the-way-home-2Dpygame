@@ -7,6 +7,7 @@ os.environ["PYGAME_HIDE_SUPPORT_PROMPT"] = "1"
 
 import unittest
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import pygame
 
 from game.session import Adventure
@@ -44,8 +45,17 @@ class ConnectedAdventureTests(unittest.TestCase):
         self.assertEqual(self.session.phase, "prologue")
         self.assertFalse(self.session.game.state.power)
 
-        full_slot = Path("saves/checkpoint.json")
+        directory = TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        full_slot = Path(directory.name) / "checkpoint.json"
         self.session = Adventure(save_path=full_slot, show_start_menu=True)
+        progress = self.session.game.progress
+        self.key(pygame.K_F6)
+        self.assertEqual(self.session.game.mode, "progress")
+        self.session.draw(self.canvas)
+        self.assertEqual(set(self.session.game.ui.buttons), {"close"})
+        self.key(pygame.K_ESCAPE)
+        self.assertEqual(self.session.phase, "start_menu")
         self.session.draw(self.canvas)
         rect, _ = self.session.game.ui.buttons["start_1"]
         # The game is drawn at half size with horizontal letterboxing.
@@ -59,6 +69,8 @@ class ConnectedAdventureTests(unittest.TestCase):
         self.assertFalse(self.session.game.state.david_ready)
         self.assertEqual(self.session.game.state.fade, 0)
         self.assertEqual(self.session.game.save_path, full_slot.with_name("checkpoint-past.json"))
+        self.assertFalse(self.session.game.progress.achievements)
+        self.assertIs(self.session.game.progress, progress)
 
     def test_automatic_prologue_visits_all_shots_then_fades_into_unsolved_lobby(self):
         state = self.session.game.state

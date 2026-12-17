@@ -15,7 +15,7 @@ MODES = STORY_MODES | {"world", "journal", "inventory", "pause", "restart", "ins
 
 
 def write_checkpoint(app, path):
-    if app.mode in ("scan", "transition"):
+    if app.mode in ("scan", "transition", "progress"):
         return False
     payload = {
         "version": 1, "state": asdict(app.state), "room": app.world.room_id,

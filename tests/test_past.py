@@ -151,6 +151,7 @@ class PastWorldTests(unittest.TestCase):
         press(self.game, pygame.K_e)
         press(self.game, pygame.K_1)
         self.assertEqual((self.game.state.ending, self.game.state.fade), ("C", 8))
+        self.assertIn("coolant", self.game.progress.achievements)
 
     def test_ending_d_requires_confirmation(self):
         visit(self.game, "hall_entry")
@@ -286,7 +287,7 @@ class PastWorldTests(unittest.TestCase):
             self.assertFalse(self.game.ui.buttons)
             self.game.update((0, 0), self.game.past.ENDING_DURATION)
             self.game.draw(self.canvas)
-            self.assertEqual(set(self.game.ui.buttons), {"story_0", "story_1"})
+            self.assertEqual(set(self.game.ui.buttons), {"story_0", "story_1", "story_2"})
         self.game.mode = "world"
         self.game.open_inventory()
         self.game.inventory_index = 2
@@ -328,6 +329,7 @@ class PastWorldTests(unittest.TestCase):
         type_answer(game, "home")
         self.assertEqual(game.state.ending, "A")
         self.assertEqual(game.state.fade, 28)
+        self.assertEqual(game.progress.achievements, {"power", "diary", "crossing", "cosign", "first_ending"})
 
 
 if __name__ == "__main__":

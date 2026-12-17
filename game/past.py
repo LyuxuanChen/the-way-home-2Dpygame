@@ -24,6 +24,7 @@ class PastChapter:
         self.after_transition = ""
         self.ending_time = 0.0
         self.ending_picture = None
+        self.ending_unlocks = []
         self.effects = CinematicEffects()
 
     @property
@@ -60,6 +61,7 @@ class PastChapter:
         self.ending_time = 0.0 if animate else self.ENDING_DURATION
         code = self.app.state.ending
         if animate:
+            self.ending_unlocks = self.app.progress.record(code)
             self.app.play_sound({"A": "confirm", "B": "confirm", "C": "crossing", "D": "door", "E": "crossing"}[code])
         filename = {"A": "ending-home.png", "B": "ending-home.png", "C": "past-canteen.png", "D": "past-hall.png"}.get(code)
         self.ending_picture = pygame.image.load(ROOT / "assets" / filename).convert() if filename else None
@@ -82,7 +84,8 @@ class PastChapter:
         state.past = True
         state.fade = 0
         self.after_transition = "arrival"
-        self.app.travel("past_lobby", duration=2.4)
+        if self.app.travel("past_lobby", duration=2.4):
+            self.app.announce_achievements(self.app.progress.record("crossing"))
 
     def visit(self, room):
         if room not in EXCURSIONS or self.app.world.room_id != "past_corridor":
@@ -140,7 +143,11 @@ class PastChapter:
         if self.panel == "ending":
             if self.ending_playing:
                 return []
-            return [("restart_game", "Restart from the beginning"), ("quit_game", "Quit")]
+            return [
+                ("restart_game", "Restart from the beginning"),
+                ("quit_game", "Quit"),
+                ("progress", "Endings & achievements"),
+            ]
         if self.panel == "diagrams":
             return [("coolant", "Return to the maintenance lock")]
         if self.panel == "keypad":
@@ -186,6 +193,8 @@ class PastChapter:
                 state.cosign = action == "diary"
                 state.add_note("david_cosign" if state.cosign else "david_permission")
                 self.show("cosign" if state.cosign else "permission")
+                if state.cosign:
+                    self.app.announce_achievements(self.app.progress.record("cosign"))
         elif action == "wait":
             state.technician_hidden = True
             self.app.mode = "world"
@@ -214,6 +223,9 @@ class PastChapter:
             self.app.perform("restart")
         elif action == "quit_game":
             self.app.running = False
+        elif action == "progress":
+            self.app.open_progress()
+            return
         elif action in PANELS or action in ("diagrams", "keypad"):
             self.show(action)
         self.app.checkpoint()
@@ -225,6 +237,7 @@ class PastChapter:
                 state.coolant_unlocked = True
                 state.add_note("coolant_code")
                 self.show("technician")
+                self.app.announce_achievements(self.app.progress.record("coolant"))
                 self.app.checkpoint()
             else:
                 state.coolant_failures += 1
@@ -292,10 +305,14 @@ class PastChapter:
 
     def finish_ending_animation(self):
         self.ending_time = self.ENDING_DURATION
+        self.app.announce_achievements(self.ending_unlocks)
+        self.ending_unlocks = []
 
     def update(self, dt):
         if self.ending_playing:
-            self.ending_time = min(self.ENDING_DURATION, self.ending_time + dt)
+            self.ending_time += dt
+            if self.ending_time >= self.ENDING_DURATION:
+                self.finish_ending_animation()
         if self.app.state.past and not self.app.state.ending and self.app.world.room_id == "canteen" and self.app.mode == "world":
             younger = next((x, y) for name, x, y in ROOMS["canteen"]["actors"] if name == "younger")
             if self.app.world.player.position.distance_to(younger) < 48:
@@ -366,7 +383,7 @@ class PastChapter:
         canvas.blit(band, (0, 392))
         ui.wrapped(canvas, body, (60, 413), 1160, 24, leading=27)
         for index, (_, label) in enumerate(self.choices()):
-            ui.button(canvas, f"story_{index}", f"{index + 1}  {label}", (60 + index * 600, 664, 560, 40), accent=index == self.selection)
+            ui.button(canvas, f"story_{index}", f"{index + 1}  {label}", (60 + index * 390, 664, 380, 40), accent=index == self.selection)
 
     def draw(self, canvas):
         ui, state = self.app.ui, self.app.state

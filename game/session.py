@@ -14,6 +14,7 @@ class Adventure:
     START_OPTIONS = (
         ("Start from the beginning", pygame.Rect(102, 326, 450, 55)),
         ("Start from the past", pygame.Rect(102, 399, 450, 55)),
+        ("Endings & achievements", pygame.Rect(102, 472, 450, 55)),
     )
 
     def __init__(self, chapter="lobby", play_prologue=True, save_path=None, audio=None, show_start_menu=False):
@@ -28,7 +29,7 @@ class Adventure:
             width = round(art.get_width() * SIZE[1] / art.get_height())
             self.menu_art = pygame.transform.scale(art, (width, SIZE[1]))
             self.menu_title = ui_font(62, bold=True).render("THE WAY HOME", True, (237, 224, 193))
-            self.menu_plate = pygame.Surface((506, 352), pygame.SRCALPHA)
+            self.menu_plate = pygame.Surface((506, 425), pygame.SRCALPHA)
             self.menu_plate.fill((8, 21, 28, 239))
         self.arrival_time = 0.0
         self.running = True
@@ -39,11 +40,14 @@ class Adventure:
         if selection == 0:
             self.phase = "prologue"
             return
+        if selection == 2:
+            self.game.open_progress()
+            return
         # Share the existing chapter preview slot with Launch Past.command.
         save_path = self.game.save_path
         if save_path is not None:
             save_path = save_path.with_name("checkpoint-past.json")
-        self.game = Game("past", save_path=save_path, audio=self.game.audio)
+        self.game = Game("past", save_path=save_path, audio=self.game.audio, progress=self.game.progress)
         self.play_prologue = False
         self.intro = None
         self.phase = "game"
@@ -86,7 +90,9 @@ class Adventure:
                 self.phase = "game"
             return
         if self.phase == "start_menu":
-            if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+            if self.game.mode == "progress":
+                self.game.handle_event(event, window_size)
+            elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
                 point = canvas_position(event.pos, window_size)
                 if point is not None:
                     for index, (_, rect) in enumerate(self.START_OPTIONS):
@@ -95,11 +101,14 @@ class Adventure:
                             break
             elif event.type == pygame.KEYDOWN and not getattr(event, "repeat", False):
                 if event.key in (pygame.K_UP, pygame.K_DOWN):
-                    self.start_selection = 1 - self.start_selection
+                    direction = 1 if event.key == pygame.K_DOWN else -1
+                    self.start_selection = (self.start_selection + direction) % len(self.START_OPTIONS)
                 elif event.key in (pygame.K_RETURN, pygame.K_SPACE):
                     self.choose_start(self.start_selection)
-                elif event.key in (pygame.K_1, pygame.K_2):
+                elif event.key in (pygame.K_1, pygame.K_2, pygame.K_3):
                     self.choose_start(event.key - pygame.K_1)
+                elif event.key == pygame.K_F6:
+                    self.game.open_progress()
                 elif event.key == pygame.K_ESCAPE:
                     self.running = False
         elif self.phase == "prologue":
@@ -150,14 +159,17 @@ class Adventure:
     def draw(self, canvas, mouse=None):
         if self.phase == "start_menu":
             canvas.blit(self.menu_art, self.menu_art.get_rect(midright=(SIZE[0], SIZE[1] // 2)))
+            if self.game.mode == "progress":
+                self.game.ui.draw(canvas, self.game, mouse)
+                return
             canvas.blit(self.menu_plate, (74, 184))
-            pygame.draw.rect(canvas, (177, 144, 94), (74, 184, 506, 352), 1)
+            pygame.draw.rect(canvas, (177, 144, 94), (74, 184, 506, 425), 1)
             canvas.blit(self.menu_title, (102, 224))
             self.game.ui.mouse = mouse
             for index, (label, rect) in enumerate(self.START_OPTIONS):
                 self.game.ui.button(canvas, f"start_{index}", label, rect, accent=index == self.start_selection)
             hint = self.game.toast if self.game.toast_time > 0 else "Up / Down and Enter  ·  F9 Continue  ·  F8 Audio"
-            canvas.blit(self.hint_font.render(hint, True, (173, 189, 181)), (102, 491))
+            canvas.blit(self.hint_font.render(hint, True, (173, 189, 181)), (102, 564))
             return
         if self.phase == "game":
             self.game.draw(canvas, mouse)

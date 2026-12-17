@@ -11,6 +11,7 @@ from .ui import UI
 from .world import Lobby, SIZE, ROOT, make_glow
 from .rooms import ROOMS
 from .past import PastChapter
+from .progress import Progress
 
 
 def viewport(window_size):
@@ -30,13 +31,14 @@ def canvas_position(point, window_size):
 class Game:
     SCAN_DURATION = 1.8
 
-    def __init__(self, chapter="lobby", save_path=None, audio=None):
+    def __init__(self, chapter="lobby", save_path=None, audio=None, progress=None):
         self.audio = audio
         self.world = Lobby()
         self.ui = UI()
         self.state = LobbyState()
         self.mode = "world"
         self.return_mode = "world"
+        self.progress_return_mode = "world"
         self.selected_lever = 0
         self.journal_index = 0
         self.scan_time = 0.0
@@ -60,6 +62,8 @@ class Game:
         self.collected_patch = pygame.transform.scale(pygame.image.load(collected).convert(), SIZE)
         self.past = PastChapter(self)
         self.save_path = save_path
+        save_dir = Path(save_path).parent if save_path is not None else None
+        self.progress = progress if progress is not None else Progress(save_dir)
         self.restart_serial = 0
         if chapter in ("ruins", "past"):
             self.state.finish_scan()
@@ -124,6 +128,19 @@ class Game:
         if self.audio is not None:
             self.audio.play(name)
 
+    def announce_achievements(self, unlocked):
+        if len(unlocked) == 1:
+            self.notify(f"Achievement unlocked  ·  {unlocked[0]}")
+        elif unlocked:
+            self.notify(f"{len(unlocked)} achievements unlocked  ·  F6 to view")
+
+    def open_progress(self):
+        if self.mode in ("scan", "transition", "progress") or self.past.ending_playing:
+            return
+        self.progress.sync()
+        self.progress_return_mode = self.mode
+        self.mode = "progress"
+
     def checkpoint(self, announce=False):
         if self.save_path is None:
             return False
@@ -162,6 +179,8 @@ class Game:
         if self.state.ending and "past_ending" in (self.mode, self.return_mode):
             self.past.show_ending(animate=False)
             self.mode = data["mode"]
+        if self.state.ending:
+            self.progress.record(self.state.ending)
         self.pending_room = None
         self.ui.frame_mode = None
         self.flash_time = self.power_transition = self.scan_time = 0
@@ -169,7 +188,9 @@ class Game:
         return True
 
     def close(self):
-        if self.mode in ("journal", "inventory"):
+        if self.mode == "progress":
+            self.mode = self.progress_return_mode
+        elif self.mode in ("journal", "inventory"):
             self.mode = self.return_mode
             self.play_sound("paper")
         elif self.mode == "restart":
@@ -276,10 +297,14 @@ class Game:
             if self.state.power:
                 self.power_transition = 0.7
                 self.play_sound("confirm")
+                self.announce_achievements(self.progress.record("power"))
             else:
                 self.play_sound("lever")
 
     def perform(self, action):
+        if action == "progress":
+            self.open_progress()
+            return
         if action == "audio":
             if self.audio is not None and self.audio.available:
                 self.audio.toggle()
@@ -370,6 +395,13 @@ class Game:
         if event.type != pygame.KEYDOWN or getattr(event, "repeat", False):
             return
         key = event.key
+        if self.mode == "progress":
+            if key in (pygame.K_ESCAPE, pygame.K_F6):
+                self.close()
+            return
+        if key == pygame.K_F6:
+            self.open_progress()
+            return
         if key == pygame.K_F5:
             self.checkpoint(announce=True)
             return
@@ -461,6 +493,8 @@ class Game:
 
     def update(self, direction, dt):
         self.toast_time = max(0, self.toast_time - dt)
+        if self.mode == "progress":
+            return
         self.flash_time = max(0, self.flash_time - dt)
         step_before = int(self.world.player.distance / 36)
         self.world.update(direction if self.mode == "world" else (0, 0), dt)
@@ -485,7 +519,8 @@ class Game:
                     self.state.finish_scan()
                     self.mode = "results"
                 elif self.scan_target == "diary":
-                    self.state.recover_diary()
+                    if self.state.recover_diary():
+                        self.announce_achievements(self.progress.record("diary"))
                     self.mode = "diary_results"
                 else:
                     self.mode = "rubble_results"

@@ -6,6 +6,8 @@ import pygame
 from .state import CLUES, ITEMS, LEVER_NAMES, RELAY_NAMES, seal_time
 from .rooms import ROOMS, PROMPTS
 from .typography import ui_font, wrap_lines
+from .progress import ACHIEVEMENTS
+from .story import ENDINGS
 
 INK = (47, 48, 43)
 TEXT = (217, 226, 215)
@@ -302,12 +304,46 @@ class UI:
         pygame.draw.rect(canvas, TEAL, (440, 632, round(398 * progress), 4))
         self.text(canvas, "ESC  Cancel", (902, 617), 20, MUTED)
 
+    def draw_progress(self, canvas, progress):
+        self.frame(canvas, "Endings & achievements", "THE WAY HOME")
+        endings = progress.endings
+        achievements = progress.achievements
+        self.text(canvas, "Endings reached", (184, 208), 24)
+        self.text(canvas, f"{len(endings)} / {len(ENDINGS)}", (456, 208), 24, AMBER)
+        self.text(canvas, "Achievements", (544, 208), 24)
+        self.text(canvas, f"{len(achievements)} / {len(ACHIEVEMENTS)}", (1040, 208), 24, AMBER)
+
+        for index, (code, (title, _)) in enumerate(ENDINGS.items()):
+            reached = code in endings
+            y = 246 + index * 53
+            rect = pygame.Rect(184, y, 320, 45)
+            pygame.draw.rect(canvas, (23, 45, 50), rect, border_radius=3)
+            pygame.draw.rect(canvas, (171, 134, 78) if reached else (61, 84, 87), rect, 1, border_radius=3)
+            pygame.draw.circle(canvas, AMBER if reached else (80, 102, 104), (203, y + 22), 5, 0 if reached else 1)
+            label = f"{code}  {title}" if reached else "Undiscovered ending"
+            self.text(canvas, label, (221, y + 11), 24, TEXT if reached else MUTED)
+
+        for index, (key, (title, description)) in enumerate(ACHIEVEMENTS.items()):
+            unlocked = key in achievements
+            y = 246 + index * 46
+            rect = pygame.Rect(544, y, 552, 41)
+            pygame.draw.rect(canvas, (23, 45, 50), rect, border_radius=3)
+            pygame.draw.rect(canvas, (171, 134, 78) if unlocked else (61, 84, 87), rect, 1, border_radius=3)
+            pygame.draw.circle(canvas, AMBER if unlocked else (80, 102, 104), (563, y + 20), 5, 0 if unlocked else 1)
+            self.text(canvas, title, (580, y + 1), 24, TEXT)
+            self.text(canvas, description, (580, y + 21), 18, MUTED)
+            self.text(canvas, "Unlocked" if unlocked else "Locked", (1014, y + 11), 18, AMBER if unlocked else MUTED)
+        if progress.write_failed:
+            self.text(canvas, "Progress could not be saved. Open this page again to retry.", (184, 623), 18, AMBER)
+
     def draw(self, canvas, app, mouse=None):
         self.buttons = {}
         self.frame_mode = app.mode
         self.mouse = mouse
         if app.past.active:
             app.past.draw(canvas)
+        elif app.mode == "progress":
+            self.draw_progress(canvas, app.progress)
         elif app.mode == "world":
             self.draw_hud(canvas, app)
         elif app.mode == "scan":
@@ -352,13 +388,14 @@ class UI:
             self.draw_message(canvas, app, "COORDINATES LOCKED", "The hands settle at 04:16. Every past view settles with them, like dust.\n\nThe Rewinder is ready. Enter the crossing to reach the morning of the test. Read its rules before committing.", [("crossing", "ENTER  THE CROSSING"), ("journal", "J  READ JOURNAL"), ("close", "KEEP EXPLORING")])
         elif app.mode == "pause":
             self.draw_message(canvas, app, "PAUSED", "Walking and reading cost no FADE. Only travel and significant actions in the past advance it.\n\nCheckpoints are saved on room arrival and important story choices. F5 saves your current position; F9 restores your last checkpoint.", [("close", "RESUME"), ("restart_prompt", "NEW GAME"), ("quit", "QUIT")])
-            self.button(canvas, "save", "F5 Save checkpoint", (190, 480, 280, 48))
-            self.button(canvas, "load", "F9 Load checkpoint", (491, 480, 280, 48))
+            self.button(canvas, "save", "F5 Save checkpoint", (190, 480, 210, 48))
+            self.button(canvas, "load", "F9 Load checkpoint", (415, 480, 210, 48))
             audio_available = app.audio is not None and app.audio.available
             audio_label = "Audio unavailable"
             if audio_available:
                 audio_label = "F8 Audio off" if app.audio.muted else "F8 Audio on"
-            self.button(canvas, "audio", audio_label, (792, 480, 280, 48), enabled=audio_available)
+            self.button(canvas, "audio", audio_label, (640, 480, 210, 48), enabled=audio_available)
+            self.button(canvas, "progress", "Endings & achievements", (865, 480, 210, 48))
         elif app.mode == "restart":
             self.draw_message(canvas, app, "RESTART THE ADVENTURE?", "This will clear this session's discoveries, inventory, puzzle progress, and restored power, and start the adventure again.", [("restart", "START AGAIN"), ("close", "KEEP EXPLORING")])
         if app.mode != "world" and app.toast_time > 0 and not app.past.ending_playing:

@@ -65,6 +65,7 @@ no network or image-generation service is needed to play after installation.
 | Type, Backspace, Enter | Answer calibration, maintenance and override puzzles |
 | Esc | Close a panel or pause; the committed will gate requires an explicit choice |
 | F5 / F9 | Save / restore your checkpoint |
+| F6 | View endings and achievements |
 | F8 | Mute / unmute the soundtrack and effects |
 | Prologue Enter / P / Esc | Reveal/advance / pause / skip |
 
@@ -94,6 +95,12 @@ self are alive in the canteen. Keep your distance.
 **The endings:** the original five outcomes each play a short animated sequence
 before the epilogue. Press Enter or Esc to skip to the epilogue and its restart
 and quit controls.
+
+Open **Endings & achievements** from the title screen, pause menu, or epilogue.
+The page tracks all five endings and eight achievements across runs. It reveals
+an ending's name once you reach it. Progress is saved separately from your
+checkpoints in `saves/progress.sqlite3`. Earlier endings still recorded in a
+checkpoint are imported when the game opens.
 Detailed solutions are in [STORY_ROUTES.md](STORY_ROUTES.md) — spoilers.
 
 ## FADE
