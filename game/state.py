@@ -27,7 +27,7 @@ CLUES = {
 ITEMS = {
     "personal_photo": ("Personal photograph", "Lin, smiling before the accident. An ordinary photograph, kept for forty years. This is separate from her recovered staff badge."),
     "lin_badge": ("Dr. Lin's staff badge", "Forty years of dust. The photograph is still familiar.\n\nLegacy control-room clearance. The door reader can still recognize it."),
-    "diary_pages": ("Recovered diary pages", "David's earlier writing, recovered with SCAN.\n\nRevised: 04:16.\nAfter tonight, everything is different. - D."),
+    "diary_pages": ("Recovered diary pages", "David's earlier writing, recovered with SCAN.\n\nRevised: 04:16.\nAfter tonight, everything is different.\n— D."),
 }
 
 

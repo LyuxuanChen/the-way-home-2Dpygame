@@ -30,7 +30,8 @@ def canvas_position(point, window_size):
 class Game:
     SCAN_DURATION = 1.8
 
-    def __init__(self, chapter="lobby", save_path=None):
+    def __init__(self, chapter="lobby", save_path=None, audio=None):
+        self.audio = audio
         self.world = Lobby()
         self.ui = UI()
         self.state = LobbyState()
@@ -109,6 +110,7 @@ class Game:
         self.transition_applied = False
         self.transition_duration = duration
         self.mode = "transition"
+        self.play_sound("crossing" if room_id == "past_lobby" and not ROOMS[self.world.room_id].get("era") else "door")
         return True
 
     def message(self, title, text):
@@ -117,6 +119,10 @@ class Game:
 
     def notify(self, text):
         self.toast, self.toast_time = text, 3.5
+
+    def play_sound(self, name):
+        if self.audio is not None:
+            self.audio.play(name)
 
     def checkpoint(self, announce=False):
         if self.save_path is None:
@@ -164,6 +170,7 @@ class Game:
     def close(self):
         if self.mode in ("journal", "inventory"):
             self.mode = self.return_mode
+            self.play_sound("paper")
         elif self.mode == "restart":
             self.mode = "pause"
         else:
@@ -181,6 +188,7 @@ class Game:
             if self.mode != "inventory":
                 self.return_mode = self.mode
             self.mode = "journal"
+            self.play_sound("paper")
 
     def open_inventory(self):
         if self.mode in ("scan", "transition"):
@@ -192,6 +200,7 @@ class Game:
             if self.mode != "journal":
                 self.return_mode = self.mode
             self.mode = "inventory"
+            self.play_sound("paper")
 
     def interact(self):
         target = self.nearby()
@@ -239,6 +248,7 @@ class Game:
         self.scan_time = 0
         self.world.player.facing = "up"
         self.mode = "scan"
+        self.play_sound("scan")
 
     def open_calibration(self):
         if self.state.calibrated:
@@ -254,6 +264,7 @@ class Game:
             return
         result = self.state.calibrate(self.code_input)
         self.mode = "ready" if result == "ready" else "rejected"
+        self.play_sound("confirm" if result == "ready" else "reject")
 
     def pull(self, lever):
         if self.mode != "board":
@@ -263,8 +274,16 @@ class Game:
             self.flash_lever, self.flash_time = lever, 0.18
             if self.state.power:
                 self.power_transition = 0.7
+                self.play_sound("confirm")
+            else:
+                self.play_sound("lever")
 
     def perform(self, action):
+        if action == "audio":
+            if self.audio is not None and self.audio.available:
+                self.audio.toggle()
+                self.notify("Audio muted." if self.audio.muted else "Audio on.")
+            return
         if action == "save":
             self.checkpoint(announce=True)
             return
@@ -442,7 +461,11 @@ class Game:
     def update(self, direction, dt):
         self.toast_time = max(0, self.toast_time - dt)
         self.flash_time = max(0, self.flash_time - dt)
+        step_before = int(self.world.player.distance / 36)
         self.world.update(direction if self.mode == "world" else (0, 0), dt)
+        step_after = int(self.world.player.distance / 36)
+        if step_after > step_before:
+            self.play_sound("step_a" if step_after % 2 else "step_b")
         if self.mode == "transition":
             self.transition_time += dt
             if self.transition_time >= self.transition_duration / 2 and not self.transition_applied:
@@ -456,6 +479,7 @@ class Game:
         if self.mode == "scan":
             self.scan_time += dt
             if self.scan_time >= self.SCAN_DURATION:
+                self.play_sound("confirm")
                 if self.scan_target == "breaker":
                     self.state.finish_scan()
                     self.mode = "results"
@@ -505,7 +529,11 @@ class Game:
 def present(screen, canvas):
     rect = viewport(screen.get_size())
     screen.fill((5, 11, 16))
-    screen.blit(pygame.transform.scale(canvas, rect.size), rect)
+    if rect.size == SIZE:
+        screen.blit(canvas, rect)
+    else:
+        resize = pygame.transform.scale if rect.width % SIZE[0] == 0 else pygame.transform.smoothscale
+        screen.blit(resize(canvas, rect.size), rect)
     pygame.display.flip()
 
 
@@ -517,6 +545,7 @@ def main():
     parser.add_argument("--frames", type=int, default=0)
     parser.add_argument("--screenshot", type=Path)
     parser.add_argument("--headless", action="store_true")
+    parser.add_argument("--mute", action="store_true", help="Start muted. Press F8 to enable audio.")
     parser.add_argument("--demo", action="store_true", help="Walk a preview route")
     args = parser.parse_args()
     if args.headless:
@@ -529,8 +558,15 @@ def main():
         pygame.display.set_caption("The Way Home")
         canvas = pygame.Surface(SIZE).convert()
         from .session import Adventure
+        from .audio import GameAudio
         checkpoint_name = f"checkpoint-{args.chapter}.json" if args.chapter else "checkpoint.json"
-        game = Adventure(chapter=args.chapter or "lobby", play_prologue=args.chapter is None and not args.skip_prologue, save_path=ROOT / "saves" / checkpoint_name)
+        audio = None if args.headless else GameAudio(muted=args.mute)
+        game = Adventure(
+            chapter=args.chapter or "lobby",
+            play_prologue=args.chapter is None and not args.skip_prologue,
+            save_path=ROOT / "saves" / checkpoint_name,
+            audio=audio,
+        )
         if args.resume and game.game.load_checkpoint():
             game.phase = "game"
         clock = pygame.time.Clock()

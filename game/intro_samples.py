@@ -15,8 +15,10 @@ os.environ.setdefault("PYGAME_HIDE_SUPPORT_PROMPT", "1")
 import pygame
 
 from .app import present
+from .audio import GameAudio
 from .world import ROOT, SIZE
 from .cinematic_effects import CinematicEffects
+from .typography import ui_font, wrap_lines
 
 MANIFEST = ROOT / "assets" / "cutscenes" / "samples" / "shots.json"
 PROLOGUE_MANIFEST = ROOT / "assets" / "cutscenes" / "prologue" / "shots.json"
@@ -24,19 +26,7 @@ ART_RECT = pygame.Rect(0, 0, 1280, 548)
 
 
 def wrap_caption(text, font, width=1110):
-    lines = []
-    for paragraph in text.split("\n"):
-        line = ""
-        for word in paragraph.split():
-            candidate = (line + " " + word).strip()
-            if line and font.size(candidate)[0] > width:
-                lines.append(line)
-                line = word
-            else:
-                line = candidate
-        if line:
-            lines.append(line)
-    return lines
+    return wrap_lines(text, font, width)
 
 
 def visible_caption_lines(lines, count):
@@ -63,8 +53,9 @@ class StorySamples:
             [pygame.image.load(self.manifest_path.parent / frame["image"]).convert() for frame in shot.get("frames", [])]
             for shot in self.shots
         ]
-        self.font = pygame.font.Font(None, 32)
-        self.small = pygame.font.Font(None, 18)
+        self.font = ui_font(32)
+        self.small = ui_font(18)
+        self.title_font = ui_font(72, bold=True)
         self.lines = [wrap_caption(shot["caption"], self.font) for shot in self.shots]
         if any(len(lines) > 2 for lines in self.lines):
             raise ValueError("The sample captions must fit into two lines")
@@ -180,8 +171,7 @@ class StorySamples:
             self.draw_picture(canvas, self.index, self.elapsed)
         title = shot.get("title_overlay")
         if title and self.elapsed >= title["start_seconds"]:
-            title_font = pygame.font.Font(None, 72)
-            lettering = title_font.render(title["text"], True, (235, 225, 195))
+            lettering = self.title_font.render(title["text"], True, (235, 225, 195))
             lettering.set_alpha(round(255 * min(1, (self.elapsed - title["start_seconds"]) / 0.8)))
             canvas.blit(lettering, lettering.get_rect(center=(640, 240)))
         if self.review:
@@ -198,14 +188,16 @@ class StorySamples:
         full_lines = self.lines[self.index]
         count = self.character_count()
         visible_lines = visible_caption_lines(full_lines, count)
-        y = 605 if len(full_lines) == 1 else 589
+        line_step = self.font.get_linesize() + 6
+        caption_height = self.font.get_height() + (len(full_lines) - 1) * line_step
+        y = 620 - caption_height // 2
         for full, visible in zip(full_lines, visible_lines):
             # The anchor uses the full line width so typing cannot shift the text.
             x = (SIZE[0] - self.font.size(full)[0]) // 2
             canvas.blit(self.font.render(visible, True, (229, 224, 205)), (x, y))
-            y += 39
+            y += line_step
         if controls:
-            label = "ENTER Reveal / Next    LEFT / RIGHT Browse    P Pause    R Restart    ESC Exit"
+            label = "Enter Reveal / Next  ·  Left / Right Browse  ·  P Pause  ·  R Restart  ·  F8 Audio  ·  Esc Exit"
             hint = self.small.render(label, True, (98, 119, 120))
             canvas.blit(hint, (SIZE[0] // 2 - hint.get_width() // 2, 690))
 
@@ -284,6 +276,7 @@ class StorySamples:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--headless", action="store_true")
+    parser.add_argument("--mute", action="store_true", help="Start muted. Press F8 to enable audio.")
     parser.add_argument("--frames", type=int, default=0)
     parser.add_argument("--export-previews", action="store_true")
     parser.add_argument("--sequence", choices=("samples", "prologue"), default="samples")
@@ -308,13 +301,19 @@ def main():
             folder = ROOT / "reference" / "storyboard"
             preview.export_previews(folder / "prologue" if args.sequence == "prologue" else folder)
             return
+        audio = None if args.headless else GameAudio(muted=args.mute)
         clock = pygame.time.Clock()
         frame = 0
         while preview.running:
             dt = 1 / 60 if args.headless else min(clock.tick(60) / 1000, 0.05)
             for event in pygame.event.get():
-                preview.handle_event(event)
+                if audio and event.type == pygame.KEYDOWN and event.key == pygame.K_F8 and not getattr(event, "repeat", False):
+                    audio.toggle()
+                else:
+                    preview.handle_event(event)
             preview.update(dt)
+            if audio:
+                audio.update("prologue", dt, preview.paused)
             preview.draw(canvas)
             present(screen, canvas)
             frame += 1

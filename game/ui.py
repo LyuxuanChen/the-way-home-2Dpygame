@@ -5,6 +5,7 @@ import pygame
 
 from .state import CLUES, ITEMS, LEVER_NAMES, RELAY_NAMES, seal_time
 from .rooms import ROOMS, PROMPTS
+from .typography import ui_font, wrap_lines
 
 INK = (47, 48, 43)
 TEXT = (217, 226, 215)
@@ -15,7 +16,7 @@ TEAL = (112, 207, 190)
 
 class UI:
     def __init__(self):
-        self.fonts = {size: pygame.font.Font(None, size) for size in (18, 20, 22, 24, 26, 28, 32, 36, 42, 52)}
+        self.fonts = {size: ui_font(size, bold=size >= 32) for size in (18, 20, 22, 24, 26, 28, 32, 36, 42, 52)}
         self.serif = pygame.font.SysFont("georgia", 32)
         self.veil = pygame.Surface((1280, 720), pygame.SRCALPHA)
         self.veil.fill((3, 13, 19, 187))
@@ -45,25 +46,15 @@ class UI:
         canvas.blit(rendered, rect)
         return rect
 
-    def wrapped(self, canvas, text, pos, width, size=26, color=TEXT, leading=32):
+    def wrapped(self, canvas, text, pos, width, size=26, color=TEXT, leading=None):
         x, y = pos
         font = self.fonts[size]
-        for paragraph in text.split("\n"):
-            if not paragraph:
-                y += leading // 2
-                continue
-            line = ""
-            for word in paragraph.split():
-                proposed = (line + " " + word).strip()
-                if line and font.size(proposed)[0] > width:
-                    self.text(canvas, line, (x, y), size, color)
-                    y += leading
-                    line = word
-                else:
-                    line = proposed
+        if leading is None:
+            leading = font.get_linesize() + 5
+        for line in wrap_lines(text, font, width):
             if line:
                 self.text(canvas, line, (x, y), size, color)
-                y += leading
+            y += leading if line else leading // 2
         return y
 
     def button(self, canvas, action, label, rect, enabled=True, accent=False):
@@ -259,8 +250,8 @@ class UI:
                 self.text(canvas, "Revised: 04:16", (540, 306), 24, INK)
                 for row in range(6):
                     pygame.draw.line(canvas, (166, 142, 98), (541, 354 + row * 20), (673 - row % 2 * 15, 354 + row * 20))
-            self.wrapped(canvas, body, (746, 276), 345, 26, INK, 33)
-        self.text(canvas, "UP / DOWN  Select item     I / ESC  Close", (164, 604), 20, (103, 84, 54))
+            self.wrapped(canvas, body, (733, 279), 361, 26, INK)
+        self.text(canvas, "Up / Down Select item  ·  I / Esc Close", (164, 604), 20, (103, 84, 54))
 
     def draw_calibration(self, canvas, app):
         self.frame(canvas, "CORE CALIBRATION", "ANTI-TAMPER MODE / REVISED TARGET REQUIRED")
@@ -361,8 +352,13 @@ class UI:
             self.draw_message(canvas, app, "COORDINATES LOCKED", "The hands settle at 04:16. Every past view settles with them, like dust.\n\nThe Rewinder is ready. Enter the crossing to reach the morning of the test. Read its rules before committing.", [("crossing", "ENTER  THE CROSSING"), ("journal", "J  READ JOURNAL"), ("close", "KEEP EXPLORING")])
         elif app.mode == "pause":
             self.draw_message(canvas, app, "PAUSED", "Walking and reading cost no FADE. Only travel and significant actions in the past advance it.\n\nCheckpoints are saved on room arrival and important story choices. F5 saves your current position; F9 restores your last checkpoint.", [("close", "RESUME"), ("restart_prompt", "NEW GAME"), ("quit", "QUIT")])
-            self.button(canvas, "save", "F5  SAVE CHECKPOINT", (190, 480, 425, 48))
-            self.button(canvas, "load", "F9  LOAD CHECKPOINT", (635, 480, 425, 48))
+            self.button(canvas, "save", "F5 Save checkpoint", (190, 480, 280, 48))
+            self.button(canvas, "load", "F9 Load checkpoint", (491, 480, 280, 48))
+            audio_available = app.audio is not None and app.audio.available
+            audio_label = "Audio unavailable"
+            if audio_available:
+                audio_label = "F8 Audio off" if app.audio.muted else "F8 Audio on"
+            self.button(canvas, "audio", audio_label, (792, 480, 280, 48), enabled=audio_available)
         elif app.mode == "restart":
             self.draw_message(canvas, app, "RESTART THE ADVENTURE?", "This will clear this session's discoveries, inventory, puzzle progress, and restored power, and start the adventure again.", [("restart", "START AGAIN"), ("close", "KEEP EXPLORING")])
         if app.mode != "world" and app.toast_time > 0:

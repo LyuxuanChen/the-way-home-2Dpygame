@@ -61,9 +61,14 @@ no network or image-generation service is needed to play after installation.
 | Type, Backspace, Enter | Answer calibration, maintenance and override puzzles |
 | Esc | Close a panel or pause; the committed will gate requires an explicit choice |
 | F5 / F9 | Save / restore your checkpoint |
+| F8 | Mute / unmute the soundtrack and effects |
 | Prologue Enter / P / Esc | Reveal/advance / pause / skip |
 
 The window can be resized. Mouse input follows the displayed viewport.
+
+The prologue, ruins, and living base each have their own ambient track. Footsteps,
+paper, scanning, levers, doors, and the crossing have sound cues. You can also
+toggle audio from the pause menu or start muted with `python main.py --mute`.
 
 ## The journey
 
@@ -153,6 +158,8 @@ These are modest animations, rather than fully hand-animated character scenes.
 - `game/state.py`: clues, inventory, puzzle rules, story flags and FADE.
 - `game/past.py`, `game/story.py`: living-base interactions, editable dialogue and endings.
 - `game/ui.py`: journal, inventory, puzzles, dialogue, pause and ending interfaces.
+- `game/audio.py` and `assets/audio/`: soundtrack and effects rendered by `tools/build_audio.py`.
+- `assets/fonts/`: Atkinson Hyperlegible by Braille Institute. [Font license](assets/fonts/OFL.txt).
 - `game/savegame.py`: versioned atomic JSON checkpoints.
 - `assets/`: included artwork; `ASSET_PROMPTS*.txt/json`: generation records.
 - `tools/capture_complete_game.py`: reproducible screenshot and ending-route review.
@@ -176,6 +183,6 @@ checkpoints and corrupt-save recovery. Existing lobby/ruins regression tests are
 retained. The gallery independently renders keyboard/walking routes to A/B/C/D/E.
 These checks do not replace a native manual playthrough of every branch.
 
-The story and its endings are implemented. Audio/music, extensive accessibility
-settings, richer character animation and packaged platform-specific executables
-remain release-polish work; run this build with Python.
+The story and its endings are implemented. Richer character animation,
+accessibility settings, and packaged platform-specific executables remain
+release-polish work.

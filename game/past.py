@@ -52,6 +52,10 @@ class PastChapter:
         self.show("ending")
         self.ending_time = 0.0
         code = self.app.state.ending
+        if code in ("A", "B"):
+            self.app.play_sound("confirm")
+        elif code == "E":
+            self.app.play_sound("crossing")
         filename = {"A": "ending-home.png", "B": "ending-home.png", "C": "past-canteen.png", "D": "past-hall.png"}.get(code)
         self.ending_picture = pygame.image.load(ROOT / "assets" / filename).convert() if filename else None
         self.app.pending_room = None

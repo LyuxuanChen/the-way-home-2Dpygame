@@ -238,7 +238,7 @@ each shot to life. Escape skips into gameplay; Enter reveals/advances; P pauses.
 Focus loss pauses playback, and confirmed New game replays the prologue.
 The numbered review player remains at `Launch Prologue.command`, with screenshots
 in `reference/storyboard/prologue/README.md`. Source artwork is preserved.
-The crossing is implemented with its rules, will gate, and arrival in the renewed laboratory. Audio and detailed character animation remain polish work.
+The crossing is implemented with its rules, will gate, and arrival in the renewed laboratory. The prologue and both eras have ambient tracks, with a dedicated cue for crossing.
 
 Tasks:
 
@@ -443,4 +443,4 @@ Controls remain WASD/arrows to move, E to interact, F to scan, J for journal, an
 - `preview-ruins-corridor.png`, `preview-ruins-control-room.png`, `preview-diary.png`, `preview-inventory.png`, and `preview-calibration.png`: screenshots from an actual input-driven playthrough.
 - `tests/test_ruins.py`: chapter progression, reachability, gates, input, and backtracking regression checks.
 
-Progress now supports atomic local checkpoints. **Parts 6–9 are implemented for the original story**: F5/F9 and continue, animated prologue, crossing, restored living base, dialogue, remaining puzzles, action-based FADE and five endings. Direct chapter launchers use separate save slots. **Part 10** remains release polish: sound, more animation/accessibility settings, native packaging and broad manual testing. See `STORY_ROUTES.md` and `reference/review/complete-game/README.md` for branch validation and screenshots.
+Progress now supports atomic local checkpoints. **Parts 6–9 are implemented for the original story**: F5/F9 and continue, animated prologue, crossing, restored living base, dialogue, remaining puzzles, action-based FADE and five endings. Direct chapter launchers use separate save slots. **Part 10** includes ambient music and interaction sounds with F8 mute. Additional animation and accessibility settings, native packaging, and broad manual testing remain. See `STORY_ROUTES.md` and `reference/review/complete-game/README.md` for branch validation and screenshots.
