@@ -62,7 +62,7 @@ returning adds 4, for **27 FADE** on that visit.
 ## Ending D — Two Graves
 
 Visit the experiment hall (+4). At the console choose Rush (2), then explicitly
-confirm Proceed (1, +4). This kills David and the engineer before ignition.
+confirm Push past David (1, +4). This kills David and the engineer before ignition.
 Choosing Step away instead returns you to the corridor. Direct route: **8 FADE**.
 
 ## Ending E — Fade
@@ -89,7 +89,8 @@ fails before the destination is entered.
   is correct. The passphrase and fallback retries are free until the final action.
 - The original warning about VENT 2 and David's archive interview remain in the journal.
 - F5 saves a stable position/panel; F9 restores. Loading does not spend FADE.
-- At an ending choose Restart or Quit. The full-game launcher replays the prologue.
+- After the ending animation, choose Restart or Quit. Enter or Esc skips to the
+  epilogue. The full-game launcher replays the prologue on restart.
 
 ## Verification
 

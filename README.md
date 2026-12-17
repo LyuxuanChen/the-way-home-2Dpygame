@@ -87,9 +87,9 @@ canteen. Speak to David, solve the coordinate-based maintenance lock, observe th
 technician, inspect the valves, and use the designer override. Lin and your younger
 self are alive in the canteen. Keep your distance.
 
-**The endings:** the original five outcomes are playable, including the difference
-between David's permission and his co-signature. Each ending has an epilogue and
-restart/quit controls. The home endings have a matching kitchen illustration.
+**The endings:** the original five outcomes each play a short animated sequence
+before the epilogue. Press Enter or Esc to skip to the epilogue and its restart
+and quit controls.
 Detailed solutions are in [STORY_ROUTES.md](STORY_ROUTES.md) — spoilers.
 
 ## FADE

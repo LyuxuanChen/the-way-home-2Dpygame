@@ -44,14 +44,21 @@ def inside_polygon(point, polygon):
     return inside
 
 
-def can_stand(position, room_id="lobby"):
+def can_stand(position, room_id="lobby", *, check_actors=True):
+    room = ROOMS[room_id]
     # Four corners of a small footprint keep feet away from walls and furniture.
     for dx, dy in ((-12, -5), (12, -5), (-12, 5), (12, 5)):
         point = (position[0] + dx, position[1] + dy)
-        if not inside_polygon(point, ROOMS[room_id]["floor"]):
+        if not inside_polygon(point, room["floor"]):
             return False
-        if any(pygame.Rect(obstacle).collidepoint(point) for obstacle in ROOMS[room_id]["obstacles"]):
+        if any(pygame.Rect(obstacle).collidepoint(point) for obstacle in room["obstacles"]):
             return False
+    if check_actors:
+        for name, x, y in room.get("actors", ()):
+            # Combine the player's footprint with David's. The rest of the sprite
+            # can overlap in screen space when the player walks behind him.
+            if name == "david" and abs(position[0] - x) < 32 and abs(position[1] - y) < 17:
+                return False
     return True
 
 
@@ -148,8 +155,13 @@ class Lobby:
             image = pygame.image.load(ROOT / "assets" / ROOMS[room_id]["background"]).convert()
             self.backgrounds[room_id] = pygame.transform.scale(image, SIZE)
         arrival = position or ROOMS[room_id]["spawn"]
-        if not can_stand(arrival, room_id):
+        if not can_stand(arrival, room_id, check_actors=False):
             raise ValueError(f"Arrival position is blocked in {room_id}: {arrival}")
+        if not can_stand(arrival, room_id):
+            # A checkpoint from before NPC collision may place the player on David.
+            x, y = arrival
+            candidates = ((x, y + 18), (x, y - 18), (x - 33, y), (x + 33, y))
+            arrival = next((point for point in candidates if can_stand(point, room_id)), ROOMS[room_id]["spawn"])
         self.room_id = self.player.room_id = room_id
         self.background = self.backgrounds[room_id]
         self.player.position.update(arrival)
@@ -184,18 +196,29 @@ class Lobby:
         if player_alpha < 255:
             sprite = sprite.copy()
             sprite.set_alpha(player_alpha)
-        figures = [(y, x, sprite)]
+        figures = [(y, x, sprite, player_alpha)]
+        if player_alpha:
+            glow = self.cool_glow
+            if player_alpha < 255:
+                glow = glow.copy()
+                glow.fill((player_alpha,) * 3, special_flags=pygame.BLEND_RGB_MULT)
+            canvas.blit(glow, (x - 78, y - 126), special_flags=pygame.BLEND_RGB_ADD)
         if ROOMS[self.room_id].get("actors"):
             self.load_cast()
             for index, (name, actor_x, actor_y) in enumerate(ROOMS[self.room_id]["actors"]):
                 if name == "technician":
                     actor_x += round(math.sin(self.time * 0.6) * 22)
                 actor_y += round(math.sin(self.time * 1.8 + index) * 0.7)
-                figures.append((actor_y, actor_x, self.cast[name]))
-        for foot_y, foot_x, image in sorted(figures, key=lambda item: item[0]):
-            canvas.blit(self.shadow, (foot_x - 36, foot_y - 10))
+                figures.append((actor_y, actor_x, self.cast[name], 255))
+        for foot_y, foot_x, image, alpha in sorted(figures, key=lambda item: item[0]):
+            if not alpha:
+                continue
+            shadow = self.shadow
+            if alpha < 255:
+                shadow = shadow.copy()
+                shadow.set_alpha(alpha)
+            canvas.blit(shadow, (foot_x - 36, foot_y - 10))
             canvas.blit(image, (foot_x - image.get_width() // 2, foot_y - image.get_height() + 3))
-        canvas.blit(self.cool_glow, (x - 78, y - 126), special_flags=pygame.BLEND_RGB_ADD)
         self.particles.fill((0, 0, 0, 0))
         for start_x, start_y, speed, phase in self.dust:
             px = start_x + math.sin(self.time * 0.25 + phase) * 12

@@ -113,6 +113,18 @@ class PastWorldTests(unittest.TestCase):
         self.assertEqual((self.game.state.ending, self.game.state.fade), ("A", 28))
         self.game.draw(self.canvas)
 
+    def test_david_blocks_a_direct_path_but_the_override_is_reachable(self):
+        visit(self.game, "hall_entry")
+        player = self.game.world.player
+        player.position.update(770, 555)
+        self.game.update((1, 0), 0.6)
+        self.assertLessEqual(player.position.x, 798)
+        self.game.update((0, 1), 0.31)
+        self.game.update((1, 0), 1.2)
+        self.assertEqual(self.game.nearby(), "override_console")
+        press(self.game, pygame.K_e)
+        self.assertEqual(self.game.mode, "past_experiment")
+
     def test_ending_b_photo_permission_is_final(self):
         authorise(self.game, "photo")
         self.assertTrue(self.game.state.david_ready)
@@ -266,7 +278,15 @@ class PastWorldTests(unittest.TestCase):
             self.game.past.show_ending()
             self.game.update((0, 0), 0.5)
             self.game.draw(self.canvas)
-            self.assertNotIn("close", self.game.ui.buttons)
+            self.assertFalse(self.game.ui.buttons)
+            first_shot = pygame.image.tobytes(self.canvas, "RGB")
+            self.game.update((0, 0), 2.4)
+            self.game.draw(self.canvas)
+            self.assertNotEqual(first_shot, pygame.image.tobytes(self.canvas, "RGB"))
+            self.assertFalse(self.game.ui.buttons)
+            self.game.update((0, 0), self.game.past.ENDING_DURATION)
+            self.game.draw(self.canvas)
+            self.assertEqual(set(self.game.ui.buttons), {"story_0", "story_1"})
         self.game.mode = "world"
         self.game.open_inventory()
         self.game.inventory_index = 2
@@ -278,6 +298,11 @@ class PastWorldTests(unittest.TestCase):
         session.phase = "game"
         session.game.state.end("E")
         session.game.past.show_ending()
+        session.handle_event(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_1))
+        self.assertEqual(session.game.mode, "past_ending")
+        session.handle_event(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_RETURN))
+        self.assertFalse(session.game.past.ending_playing)
+        self.assertEqual(session.game.mode, "past_ending")
         session.handle_event(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_1))
         self.assertEqual(session.phase, "prologue")
         self.assertFalse(session.game.state.ending)

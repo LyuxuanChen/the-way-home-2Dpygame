@@ -97,8 +97,10 @@ class Adventure:
             self.running = self.game.running
         if self.game.audio is not None:
             scene = "prologue"
-            if self.phase == "game" and self.game.state.ending not in ("A", "B"):
-                scene = ROOMS[self.game.world.room_id].get("era") or "ruins"
+            if self.phase == "game":
+                home_reveal = self.game.state.ending in ("A", "B") and self.game.past.ending_time >= self.game.past.ENDING_CUT
+                if not home_reveal:
+                    scene = ROOMS[self.game.world.room_id].get("era") or "ruins"
             quiet = self.game.mode == "pause" or (self.phase == "prologue" and self.intro.paused)
             self.game.audio.update(scene, dt, quiet)
 

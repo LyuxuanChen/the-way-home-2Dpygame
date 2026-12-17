@@ -361,7 +361,7 @@ class UI:
             self.button(canvas, "audio", audio_label, (792, 480, 280, 48), enabled=audio_available)
         elif app.mode == "restart":
             self.draw_message(canvas, app, "RESTART THE ADVENTURE?", "This will clear this session's discoveries, inventory, puzzle progress, and restored power, and start the adventure again.", [("restart", "START AGAIN"), ("close", "KEEP EXPLORING")])
-        if app.mode != "world" and app.toast_time > 0:
+        if app.mode != "world" and app.toast_time > 0 and not app.past.ending_playing:
             label = self.fonts[20].render(app.toast, True, AMBER)
             plate = label.get_rect(center=(640, 110 if app.mode == "past_ending" else 692)).inflate(26, 14)
             pygame.draw.rect(canvas, (9, 30, 36), plate, border_radius=3)

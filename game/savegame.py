@@ -54,7 +54,7 @@ def read_checkpoint(path):
         raise ValueError("Invalid story outcome")
     room = payload["room"]
     position = payload["position"]
-    if room not in ROOMS or len(position) != 2 or any(type(n) not in (int, float) or not math.isfinite(n) for n in position) or not can_stand(position, room):
+    if room not in ROOMS or len(position) != 2 or any(type(n) not in (int, float) or not math.isfinite(n) for n in position) or not can_stand(position, room, check_actors=False):
         raise ValueError("Invalid room or position")
     if bool(ROOMS[room].get("era") == "past") != raw["past"]:
         raise ValueError("Room and timeline do not agree")

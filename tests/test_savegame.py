@@ -65,6 +65,17 @@ class CheckpointTests(unittest.TestCase):
         self.assertFalse(game.load_checkpoint())
         self.assertIs(game.state, state)
 
+    def test_old_checkpoint_on_david_loads_at_a_clear_position(self):
+        game = Game("past", save_path=self.path)
+        game.world.enter("hall")
+        game.mode = "world"
+        game.world.player.position.update(830, 555)
+        self.assertTrue(game.checkpoint())
+        restored = Game(save_path=self.path)
+        self.assertTrue(restored.load_checkpoint())
+        self.assertEqual(restored.world.room_id, "hall")
+        self.assertEqual(tuple(restored.world.player.position), (830, 573))
+
     def test_f9_continues_from_prologue_without_restarting_it(self):
         game = Game("past", save_path=self.path)
         game.mode = "world"
@@ -96,7 +107,15 @@ class CheckpointTests(unittest.TestCase):
         self.assertTrue(restored.load_checkpoint())
         self.assertEqual(restored.mode, "past_ending")
         self.assertEqual(restored.state.ending, "B")
+        self.assertFalse(restored.past.ending_playing)
         restored.draw(pygame.Surface(SIZE))
+        restored.open_inventory()
+        self.assertTrue(restored.checkpoint())
+        self.assertTrue(restored.load_checkpoint())
+        self.assertEqual(restored.mode, "inventory")
+        restored.close()
+        self.assertEqual(restored.mode, "past_ending")
+        self.assertIsNotNone(restored.past.ending_picture)
 
 
 if __name__ == "__main__":

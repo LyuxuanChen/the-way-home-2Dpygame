@@ -104,7 +104,7 @@ def main():
                 visit(game, "canteen_entry")
                 press(game, pygame.K_2)
             assert game.state.ending == ending
-            game.update((0, 0), 1)
+            game.update((0, 0), game.past.ENDING_DURATION)
             capture(game, "ending-" + ending.lower(), "Ending " + ending)
             outcomes[ending] = game.state.fade
 

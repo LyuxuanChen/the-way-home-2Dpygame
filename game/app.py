@@ -159,8 +159,9 @@ class Game:
         for name, value in data["ui"].items():
             if name in ("selected_lever", "journal_index", "inventory_index", "code_input", "message_title", "message_text"):
                 setattr(self, name, value)
-        if self.mode == "past_ending":
-            self.past.show_ending()
+        if self.state.ending and "past_ending" in (self.mode, self.return_mode):
+            self.past.show_ending(animate=False)
+            self.mode = data["mode"]
         self.pending_room = None
         self.ui.frame_mode = None
         self.flash_time = self.power_transition = self.scan_time = 0
@@ -378,10 +379,10 @@ class Game:
         if self.mode == "transition":
             return
         if self.past.active:
-            entering_text = self.past.panel in ("keypad", "override")
-            if key == pygame.K_j and not entering_text:
+            can_open_book = self.past.panel not in ("keypad", "override") and not self.past.ending_playing
+            if key == pygame.K_j and can_open_book:
                 self.open_journal()
-            elif key == pygame.K_i and not entering_text:
+            elif key == pygame.K_i and can_open_book:
                 self.open_inventory()
             else:
                 self.past.handle_event(event)
@@ -498,7 +499,7 @@ class Game:
     def draw(self, canvas, mouse=None):
         opacity = 255 - round(self.state.fade * 1.6) if self.state.past else 255
         if self.state.ending == "E":
-            opacity = max(0, round(opacity - self.past.ending_time * 90))
+            opacity = max(0, round(opacity * (1 - self.past.ending_time / self.past.ENDING_CUT)))
         self.world.draw(canvas, show_hint=False, player_alpha=opacity)
         if self.state.past:
             self.past.draw_signs(canvas)

@@ -61,6 +61,20 @@ class CinematicEffects:
             for i in range(12):
                 radius = 2 + int((time * 5 + i * 0.8) % 8)
                 pygame.draw.ellipse(layer, (91, 159, 167, 28), (i * 113, 505 + i % 4 * 8, radius * 3, 2))
+        elif kind == "home":
+            # Follow the illustrated steam trail above the kettle.
+            for i in range(18):
+                age = (time * 0.68 + i / 18) % 1
+                x = 252 - age * 14 + math.sin(age * 8 + time * 1.4 + i) * (2 + 10 * age)
+                y = 326 - age * 71
+                alpha = round(39 * math.sin(math.pi * age))
+                size = 2 + round(age * 5)
+                pygame.draw.rect(layer, (202, 190, 167, alpha), (round(x), round(y), size, size))
+            # Short streaks stay inside the visible strip of glass next to Lin.
+            for i in range(31):
+                x = 798 + (i * 43) % 105
+                y = (i * 59 + time * (55 + i % 7 * 5)) % 241
+                pygame.draw.line(layer, (152, 203, 202, 48), (x, round(y)), (x - 1, round(y + 5)))
         elif kind == "archive":
             # A faint moving archive scan band, rather than distorting David's face.
             band_y = round(time * 13) % 548
